@@ -11,7 +11,7 @@ const signin = () => {
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
-        <GoBack />
+        <GoBack pathname="/(routes)/onboarding" />
         <CustomText
           style={{ fontWeight: "500" }}
           color={lightTheme.primary}

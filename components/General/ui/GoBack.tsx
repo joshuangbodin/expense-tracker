@@ -1,13 +1,22 @@
 import { lightTheme } from "@/constants/Colors";
 import { vh } from "@/helpers/responsivesizes";
 import { Feather } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { ExternalPathString, RelativePathString, router } from "expo-router";
 import React from "react";
 import { Pressable, StyleSheet } from "react-native";
 
-const GoBack = () => {
+interface props {
+  pathname?: RelativePathString | any;
+}
+
+const GoBack = ({ pathname }: props) => {
   return (
-    <Pressable onPress={() => router.back()} style={styles.backbutton}>
+    <Pressable
+      onPress={() => {
+        pathname ? router.push(pathname) : router.back();
+      }}
+      style={styles.backbutton}
+    >
       <Feather size={vh(4)} name="chevron-left" />
     </Pressable>
   );

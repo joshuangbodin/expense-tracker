@@ -5,7 +5,7 @@ import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
 const Logo = require("@/assets/images/logo/logo.png");
 
@@ -45,22 +45,11 @@ const onboarding = () => {
         </CustomText>
 
         <CustomButton
-          onPress={() => router.push("(routes)/signin")}
+          onPress={() => router.push("/(routes)/login")}
           style={{}}
           text="Get Started"
         />
 
-        <CustomText color={lightTheme.primary} style={styles.link}>
-          Already Have an Account?
-          <Pressable onPress={() => router.push("(routes)/login")}>
-            <CustomText
-              color={lightTheme.primary}
-              style={{ fontWeight: "bold" }}
-            >
-              Login
-            </CustomText>
-          </Pressable>
-        </CustomText>
       </Animated.View>
     </ScreenWrapper>
   );
