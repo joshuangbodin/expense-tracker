@@ -3,6 +3,7 @@ export interface user{
     password: string
     appLock: string
     dateCreated: any
+    avatar?: number
 }
 
 export interface transaction{

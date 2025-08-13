@@ -1,28 +1,25 @@
-import { retrieveUserData } from "@/appStorage/user/user";
+import { retrieveUserData } from "@/app_storage/user/user";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
-import { lightTheme, ThemeContext } from "@/constants/Colors";
+import { lightTheme } from "@/constants/Colors";
 import { vh } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 const Logo = require("@/assets/images/logo/logo.png");
 
 const index = () => {
-  const [user, setUser] = useState();
   const [Loading, setLoading] = useState(false);
-  const { theme, toggleTheme } = useContext(ThemeContext);
 
   useEffect(() => {
     const checkUser = async function () {
       setLoading(true);
-      const { success, data } = await retrieveUserData();
+      const { success } = await retrieveUserData();
 
       if (success) {
-        setUser(data);
-        router.push("(tabs)/home");
+        router.push("/(tabs)/home");
       } else {
-        router.push("(routes)/onboarding");
+        router.push("/(routes)/onboarding");
       }
       setLoading(false);
     };
