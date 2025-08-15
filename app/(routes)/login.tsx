@@ -1,5 +1,4 @@
 import { retrieveUserData } from "@/app_storage/user/user";
-import Form from "@/components/forms/form";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
@@ -34,7 +33,7 @@ const login = () => {
           Login
         </CustomText>
       </View>
-      <Form title={"Welcome Back"} />
+      
     </ScreenWrapper>
   );
 };

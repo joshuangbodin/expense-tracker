@@ -1,26 +1,53 @@
-import Form from "@/components/forms/form";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
+import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
+import { router } from "expo-router";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import {
+  Image,
+  KeyboardAvoidingView,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
+const AuthImage = require("@/assets/images/Auth pages/auth1.png");
 
 const signin = () => {
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
-        <GoBack pathname="/(routes)/onboarding" />
-        <CustomText
-          style={{ fontWeight: "500" }}
-          color={lightTheme.primary}
-          size={vh(3)}
-        >
-          Sign In
-        </CustomText>
+        <GoBack pathname={'/(routes)/onboarding'}/>
       </View>
-      <Form title={"Create New Account"} />
+
+      <KeyboardAvoidingView behavior="padding" style={styles.form}>
+        <Image style={styles.image} source={AuthImage} />
+        <View style={styles.textview}>
+          <CustomText
+            style={{ fontWeight: "500" }}
+            color={lightTheme.primary}
+            size={vh(4)}
+          >
+            Please Tell
+          </CustomText>
+          <CustomText
+            style={{ fontWeight: "500" }}
+            color={lightTheme.primary}
+            size={vh(4)}
+          >
+            Us Your Name
+          </CustomText>
+        </View>
+
+        <TextInput
+          style={styles.input}
+          placeholderTextColor={lightTheme.gray3}
+          placeholder="e.g John"
+        />
+        <CustomButton onPress={() => router.push("/(routes)/signin_auth")} text="Save" />
+      </KeyboardAvoidingView>
     </ScreenWrapper>
   );
 };
@@ -28,6 +55,11 @@ const signin = () => {
 export default signin;
 
 const styles = StyleSheet.create({
+  image: {
+    width: vw(65),
+    height: vw(70),
+  },
+
   container: {
     backgroundColor: lightTheme.white,
     paddingHorizontal: vw(3),
@@ -37,5 +69,25 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: vw(3),
     alignItems: "center",
+  },
+
+  input: {
+    width: "100%",
+    height: vh(8.3),
+    backgroundColor: lightTheme.gray1,
+    borderColor: lightTheme.gray2,
+    borderWidth: 1,
+    borderRadius: vh(2),
+    marginVertical: vh(2),
+    paddingHorizontal: 20,
+    fontSize: vh(1.8),
+  },
+
+  form: {
+    alignItems: "center",
+  },
+
+  textview: {
+    width: "100%",
   },
 });
