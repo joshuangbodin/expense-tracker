@@ -1,8 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React, { useState } from 'react'
 import PinDisplay from './PinDisplay'
+import PinDial from './PinDial'
 
-const keypad_numbers = [1,2,3,4,5,6,7,8,9,0]
+
 
 interface props{
     value : string
@@ -15,7 +16,9 @@ const PassPin = () => {
     <View>
         <View>
             <PinDisplay value='3336'/>
+            <PinDial/>
         </View>
+        
 
 
     </View>
