@@ -17,6 +17,7 @@ const PassPin = ({ prompt, HandleSubmit }: props) => {
   useEffect(() => {
     if (value.length == 4) {
       HandleSubmit(value);
+      setValue("");
     }
   }, [value]);
 
