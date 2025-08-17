@@ -7,6 +7,10 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 
 const signin_auth = () => {
+
+  const SavePassword = (value : string) => {
+    
+  }
     
   return (
     <ScreenWrapper style={styles.container}>
@@ -14,7 +18,7 @@ const signin_auth = () => {
         <GoBack />
       </View>
 
-      <PassPin />
+      <PassPin HandleSubmit={SavePassword} prompt="Please Enter Your 4-digit Pin"/>
     </ScreenWrapper>
   );
 };

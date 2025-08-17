@@ -11,6 +11,7 @@ interface props {
 
 interface PinDigitProps {
   digitValue: string;
+  active: boolean;
 }
 
 const PinDisplay = ({ value }: props) => {
@@ -20,7 +21,9 @@ const PinDisplay = ({ value }: props) => {
         contentContainerStyle={styles.container}
         data={new Array(4)}
         horizontal
-        renderItem={({ index }) => <PinDigit digitValue={value[index]} />}
+        renderItem={({ index }) => (
+          <PinDigit active={index == value.length} digitValue={value[index]} />
+        )}
       />
     </View>
   );
@@ -28,36 +31,37 @@ const PinDisplay = ({ value }: props) => {
 
 export default PinDisplay;
 
-const PinDigit = ({ digitValue }: PinDigitProps) => {
+const PinDigit = ({ digitValue, active }: PinDigitProps) => {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    
     if (digitValue) {
-        setVisible(true)
-        setTimeout(()=> setVisible(false) , 3000)
+      setVisible(true);
+      setTimeout(() => setVisible(false), 1000);
     }
-   
   }, [digitValue]);
   return (
     <View
       style={[
         styles.pinDigit,
-        !visible && digitValue && { backgroundColor: lightTheme.gray2 },
+        active && { borderColor: lightTheme.primary },
+        // !visible && digitValue && { backgroundColor: lightTheme.primary },
       ]}
     >
       <CustomText
-        color={visible ? lightTheme.gray3 : lightTheme.gray2}
-        size={vh(3)}
+        color={lightTheme.primary}
+        size={!visible && digitValue ? vh(5) : vh(3)}
       >
-        {digitValue && digitValue}
+        {!visible && digitValue ? "*" : digitValue}
       </CustomText>
+      {active && <View style={styles.cursor} />}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   pinDigit: {
+    position: "relative",
     width: vw(12),
     height: vh(7),
     borderWidth: 1,
@@ -70,5 +74,12 @@ const styles = StyleSheet.create({
     gap: vw(4),
     width: "100%",
     justifyContent: "center",
+  },
+  cursor: {
+    width: "60%",
+    height: 2,
+    backgroundColor: lightTheme.primary,
+    position: "absolute",
+    bottom: vh(1),
   },
 });
