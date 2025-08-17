@@ -13,7 +13,7 @@ const _layout = () => {
         tabBarInactiveTintColor: lightTheme.gray2,
         tabBarActiveTintColor: lightTheme.primary,
         tabBarStyle: {
-          paddingBottom: vh(3),
+          paddingTop: vh(1.5),
           borderWidth: 0,
           height: vh(10),
           backgroundColor: lightTheme.white,
