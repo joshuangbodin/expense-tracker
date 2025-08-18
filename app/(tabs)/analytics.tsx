@@ -23,7 +23,7 @@ const analytics = () => {
       >
         <DonutChart />
         <StatisticGrid />
-        <View style={{height: vh(30)}}/>
+        <View style={{ height: vh(30) }} />
       </ScrollView>
     </ScreenWrapper>
   );

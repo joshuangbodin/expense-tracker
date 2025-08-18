@@ -1,21 +1,28 @@
+import ScreenWrapper from "@/components/General/ScreenWrapper";
+import CustomText from "@/components/General/ui/CustomText";
 import { lightTheme } from "@/constants/Colors";
-import { vw } from "@/helpers/responsivesizes";
+import { vh, vw } from "@/helpers/responsivesizes";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
-const Profile = () => {
+const profile = () => {
   return (
-    <View>
-      <Text>Profile</Text>
-    </View>
+    <ScreenWrapper style={styles.container}>
+      <View style={styles.top}>
+        <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
+          Profile
+        </CustomText>
+      </View>
+    </ScreenWrapper>
   );
 };
 
-export default Profile;
+export default profile;
 
 const styles = StyleSheet.create({
   container: {
     backgroundColor: lightTheme.white,
     paddingHorizontal: vw(3),
   },
+  top: { marginVertical: vh(1) },
 });

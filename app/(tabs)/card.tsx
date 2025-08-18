@@ -1,13 +1,19 @@
+import ScreenWrapper from "@/components/General/ScreenWrapper";
+import CustomText from "@/components/General/ui/CustomText";
 import { lightTheme } from "@/constants/Colors";
-import { vw } from "@/helpers/responsivesizes";
+import { vh, vw } from "@/helpers/responsivesizes";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 const card = () => {
   return (
-    <View>
-      <Text>card</Text>
-    </View>
+    <ScreenWrapper style={styles.container}>
+      <View style={styles.top}>
+        <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
+          Cards
+        </CustomText>
+      </View>
+    </ScreenWrapper>
   );
 };
 
@@ -18,4 +24,5 @@ const styles = StyleSheet.create({
     backgroundColor: lightTheme.white,
     paddingHorizontal: vw(3),
   },
+  top: { marginVertical: vh(1) },
 });
