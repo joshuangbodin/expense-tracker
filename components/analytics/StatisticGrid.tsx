@@ -19,9 +19,13 @@ const StatisticGrid = () => {
 
       <View style={styles.gridContainer}>
         <View style={styles.gridColumn}>
-            <StatCard value={'334'} unit={'kg'} title="Highest Expense"/>
+          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
+          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
         </View>
-        <View style={styles.gridColumn}></View>
+        <View style={styles.gridColumn}>
+          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
+          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
+        </View>
       </View>
     </View>
   );
@@ -47,11 +51,14 @@ const styles = StyleSheet.create({
   gridContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingTop: vh(2)
+    paddingVertical: vh(2),
+    marginBottom: vh(10)
   },
   gridColumn: {
     width: vw(45),
     height: vh(20),
+    gap: vh(2),
+    paddingBottom: vh(2)
   },
   statCard: {
     width: "100%",
@@ -60,6 +67,6 @@ const styles = StyleSheet.create({
     paddingVertical: vh(3),
     paddingHorizontal: vw(3),
     borderRadius: vh(3),
-    justifyContent:"space-between"
+    justifyContent: "space-between",
   },
 });
