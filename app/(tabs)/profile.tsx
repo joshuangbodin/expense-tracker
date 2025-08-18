@@ -1,9 +1,10 @@
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
+import UserInfoCard from "@/components/profile/UserInfoCard";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 const profile = () => {
   return (
@@ -13,6 +14,15 @@ const profile = () => {
           Profile
         </CustomText>
       </View>
+
+      {/* User Infomation Card */}
+      <UserInfoCard />
+
+      {/* Settings */}
+      <CustomText style={{fontWeight:"500"}} color={lightTheme.gray3} size={vh(2.2)}>App Options</CustomText>
+      <ScrollView>
+
+      </ScrollView>
     </ScreenWrapper>
   );
 };
