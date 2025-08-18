@@ -2,7 +2,6 @@ import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
 import AmountDisplay from "@/components/home/AmountDisplay";
-import Card from "@/components/home/Card";
 import TransactionCard from "@/components/home/TransactionCard";
 import { lightTheme } from "@/constants/Colors";
 import { mocktransactions } from "@/constants/falsedata";
@@ -42,67 +41,23 @@ const home = () => {
         </CustomText>
         <AmountDisplay />
 
-        <View style={styles.cardbanner}>
-          <CustomText
-            style={{ fontWeight: "500", marginRight: vw(9) }}
-            size={vh(2)}
-          >
-            Cards
-          </CustomText>
-          <Pressable
-            style={[
-              styles.addBtn,
-              { backgroundColor: lightTheme.Secondary, padding: vh(1) },
-            ]}
-          >
-            <View style={styles.addBtn}>
-              <Ionicons color={lightTheme.white} size={vh(2.5)} name={"add"} />
-            </View>
-          </Pressable>
+        {/* Add New Transaction */}
 
-          <FlatList
-            horizontal
-            data={[1, 2]}
-            showsHorizontalScrollIndicator={false}
-            renderItem={({ index }) => <Card index={index} key={index} />}
-          />
-        </View>
-
-        <View style={styles.transactionbanner}>
-          <CustomButton
-            text="Send"
-            logo={() => (
-              <Feather
-                size={vh(2.5)}
-                color={lightTheme.white}
-                name="arrow-up-circle"
-              />
-            )}
-            style={styles.transactionbuttons}
-          />
-          <CustomButton
-            text="Receive"
-            textColor={lightTheme.primary}
-            logo={() => (
-              <Feather
-                size={vh(2.5)}
-                color={lightTheme.primary}
-                name="arrow-down-circle"
-              />
-            )}
-            style={[
-              styles.transactionbuttons,
-              { backgroundColor: lightTheme.Secondary },
-            ]}
-          />
-          <Pressable>
+        <CustomButton
+          text="New Transaction"
+          textColor={lightTheme.primary}
+          logo={() => (
             <Feather
-              size={vh(4)}
+              size={vh(2.5)}
               color={lightTheme.primary}
-              name={"more-horizontal"}
+              name="plus-circle"
             />
-          </Pressable>
-        </View>
+          )}
+          style={[
+            styles.transactionbuttons,
+            { backgroundColor: lightTheme.Secondary },
+          ]}
+        />
       </View>
       <View>
         <GestureHandlerRootView>
@@ -110,7 +65,7 @@ const home = () => {
             ListHeaderComponent={
               <View style={styles.listHeader}>
                 <CustomText style={{ fontWeight: "500" }} size={vh(2.5)}>
-                  Recent Activity
+                  Transaction List
                 </CustomText>
                 <Pressable style={styles.details}>
                   <CustomText
@@ -173,21 +128,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  addBtn: {
-    backgroundColor: lightTheme.primary,
-    borderRadius: 1000,
-    padding: 4,
-  },
-
-  transactionbanner: {
-    flexDirection: "row",
-    gap: vw(2),
-    alignItems: "center",
-  },
 
   transactionbuttons: {
+    marginTop: vh(3),
     height: vh(6),
-    width: vw(40),
+    width: "100%",
     borderRadius: 1000,
   },
 });
