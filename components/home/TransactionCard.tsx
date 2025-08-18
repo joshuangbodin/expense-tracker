@@ -1,19 +1,17 @@
-import { StyleSheet, Text, View } from "react-native";
-import React, { ReactNode } from "react";
-import CustomText from "../General/ui/CustomText";
 import { vh, vw } from "@/helpers/responsivesizes";
+import React from "react";
+import { StyleSheet, View } from "react-native";
+import CustomText from "../General/ui/CustomText";
 
+import { lightTheme } from "@/constants/Colors";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { Feather } from "@expo/vector-icons";
-import { GestureDetector, Gesture } from "react-native-gesture-handler";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
-  Extrapolation,
-  interpolate,
   interpolateColor,
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
-import { lightTheme } from "@/constants/Colors";
 
 const THRESH_HOLD = -1 * vw(50);
 
@@ -45,7 +43,7 @@ const TransactionCard = ({ name, amount, time, type }: transaction) => {
   const animatedStyles = useAnimatedStyle(() => {
     return {
       transform: [{ translateX: transX.value }],
-     
+
       display: display.value,
       backgroundColor: interpolateColor(
         transX.value,
@@ -62,13 +60,13 @@ const TransactionCard = ({ name, amount, time, type }: transaction) => {
           <Feather
             size={vh(2.5)}
             color={lightTheme.primary}
-            name="dollar-sign"
+            name="droplet"
           />
         </View>
         <View style={styles.right}>
           <View style={styles.textup}>
-            <CustomText size={vh(2.2)}>{name}</CustomText>
-            <CustomText size={vh(2.2)}>{formatCurrency(amount)}</CustomText>
+            <CustomText style={{fontWeight:"500"}} size={vh(2)}>{name}</CustomText>
+            <CustomText style={{fontWeight:"500"}} size={vh(2.2)}>{formatCurrency(amount)}</CustomText>
           </View>
           <View style={styles.textup}>
             <CustomText color={lightTheme.gray3}>{time}</CustomText>

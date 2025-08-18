@@ -10,15 +10,17 @@ interface props {
   style?: any;
   textColor?: string;
   logo?: () => ReactNode;
+  textStyle? : any,
 }
 
-const CustomButton = ({ text, style, textColor, logo, onPress }: props) => {
+const CustomButton = ({ text,textStyle, style, textColor, logo, onPress }: props) => {
   return (
     <TouchableOpacity onPress={onPress} style={[styles.button, style]}>
       {logo && logo()}
 
       <CustomText
         size={vh(2.3)}
+        style={textStyle}
         color={textColor ? textColor : lightTheme.white}
       >
         {text}

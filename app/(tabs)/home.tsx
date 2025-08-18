@@ -45,6 +45,7 @@ const home = () => {
 
         <CustomButton
           text="New Transaction"
+          textStyle={{ fontWeight: "500" }}
           textColor={lightTheme.primary}
           logo={() => (
             <Feather
@@ -109,13 +110,6 @@ const styles = StyleSheet.create({
     marginVertical: vh(1),
   },
 
-  cardbanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginVertical: vh(3),
-    gap: vw(2),
-  },
-
   listHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -126,12 +120,13 @@ const styles = StyleSheet.create({
   details: {
     flexDirection: "row",
     alignItems: "center",
+    gap: vw(1),
     justifyContent: "center",
   },
 
   transactionbuttons: {
     marginTop: vh(3),
-    height: vh(6),
+    height: vh(5.5),
     width: "100%",
     borderRadius: 1000,
   },
