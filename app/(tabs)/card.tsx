@@ -13,6 +13,15 @@ const card = () => {
           Cards
         </CustomText>
       </View>
+      <View
+        style={{
+          height: "100%",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <CustomText size={vh(4)}>Coming Soon!</CustomText>
+      </View>
     </ScreenWrapper>
   );
 };

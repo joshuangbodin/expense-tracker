@@ -17,7 +17,7 @@ const index = () => {
       const { success } = await retrieveUserData();
 
       if (success) {
-        router.push("/(tabs)/home");
+        router.push("/(routes)/login");
       } else {
         router.push("/(routes)/onboarding");
       }
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   },
 
   image: {
-    width: vh(7),
+    width: vh(10),
     height: vh(10),
   },
 });
