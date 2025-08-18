@@ -20,7 +20,7 @@ const AmountDisplay = () => {
   return (
     <View>
       <View style={styles.container}>
-        <AutoText isHidden={isHidden} amount={45009} />
+        <AutoText isHidden={isHidden} amount={450009} />
         <Pressable onPress={() => setIsHidden(!isHidden)}>
           <FontAwesome6 size={vh(3.5)} name={isHidden ? "eye-slash" : "eye"} />
         </Pressable>

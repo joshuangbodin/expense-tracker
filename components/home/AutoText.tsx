@@ -14,7 +14,7 @@ const AutoText = ({ amount, isHidden = false }: props) => {
       style={{
         fontSize: Math.max(
           vh(1.8),
-          Math.min(vh(5), vw(75) / (text.length / 2))
+          Math.min(vh(4.5), vw(75) / (text.length / 2))
         ),
         fontWeight: "500",
         textAlignVertical:"bottom"
