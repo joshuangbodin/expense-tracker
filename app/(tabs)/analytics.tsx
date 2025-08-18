@@ -1,25 +1,27 @@
+import DonutChart from "@/components/analytics/DonutChart";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
+import CustomText from "@/components/General/ui/CustomText";
 import { lightTheme } from "@/constants/Colors";
-import { vw } from "@/helpers/responsivesizes";
+import { vh, vw } from "@/helpers/responsivesizes";
 import React from "react";
-import { StyleSheet } from "react-native";
-import { PieChart } from "react-native-gifted-charts";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 const analytics = () => {
-  const data = [
-    { value: 54, color: lightTheme.Secondary },
-    { value: 74, color: lightTheme.primary },
-    { value: 67 },
-  ];
   return (
-    <ScreenWrapper>
-      <PieChart
-        innerRadius={80}
-        labelsPosition="outward"
-        showText
-        data={data}
-        donut
-      />
+    <ScreenWrapper style={styles.container}>
+      <View style={styles.top}>
+        <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
+          Analytics
+        </CustomText>
+      </View>
+
+      {/* Chart */}
+      <ScrollView
+        contentContainerStyle={styles.scrollcontainer}
+        showsVerticalScrollIndicator={false}
+      >
+        <DonutChart />
+      </ScrollView>
     </ScreenWrapper>
   );
 };
@@ -27,8 +29,13 @@ const analytics = () => {
 export default analytics;
 
 const styles = StyleSheet.create({
+  top: { marginVertical: vh(1) },
   container: {
     backgroundColor: lightTheme.white,
     paddingHorizontal: vw(3),
+  },
+  scrollcontainer: {
+    width: "100%",
+    height: "100%",
   },
 });

@@ -20,13 +20,13 @@ const AmountDisplay = () => {
   return (
     <View>
       <View style={styles.container}>
-        <AutoText isHidden={isHidden} amount={450000000.89} />
+        <AutoText isHidden={isHidden} amount={45009} />
         <Pressable onPress={() => setIsHidden(!isHidden)}>
           <FontAwesome6 size={vh(3.5)} name={isHidden ? "eye-slash" : "eye"} />
         </Pressable>
       </View>
       <View style={styles.incExp}>
-        <DisplayCard title="Income" amount={1200000034} isHidden={isHidden} />
+        <DisplayCard title="Income" amount={47034} isHidden={isHidden} />
         <DisplayCard title="Expense" amount={2034} isHidden={isHidden} />
       </View>
     </View>
