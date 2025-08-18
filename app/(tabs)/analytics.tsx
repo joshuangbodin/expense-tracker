@@ -1,4 +1,5 @@
 import DonutChart from "@/components/analytics/DonutChart";
+import StatisticGrid from "@/components/analytics/StatisticGrid";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
 import { lightTheme } from "@/constants/Colors";
@@ -21,6 +22,7 @@ const analytics = () => {
         showsVerticalScrollIndicator={false}
       >
         <DonutChart />
+        <StatisticGrid />
       </ScrollView>
     </ScreenWrapper>
   );
