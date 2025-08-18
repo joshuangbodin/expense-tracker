@@ -5,9 +5,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 
 
 export const storeUserData = async (info:user)=>{
-    const {name , password , appLock , dateCreated} = info
+    const {name , pin , appLock , dateCreated} = info
 
-    if(!name || !password ){
+    if(!name || !pin ){
         return {success:false , data: 'Please fill out all the fields'}
     }
 

@@ -1,6 +1,6 @@
 export interface user{
     name: string 
-    password: string
+    pin: string
     appLock: string
     dateCreated: any
     avatar?: number
