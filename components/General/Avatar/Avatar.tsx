@@ -8,7 +8,13 @@ interface props {
   size?: number;
 }
 
-const avatar_list = [require("@/assets/images/avatar/light.jpg")];
+const avatar_list = [
+  require("@/assets/images/avatar/default.jpg"),
+  require("@/assets/images/avatar/avatar1.jpg"),
+  require("@/assets/images/avatar/avatar2.jpg"),
+  require("@/assets/images/avatar/avatar3.jpg"),
+  require("@/assets/images/avatar/avatar4.jpg"),
+];
 
 const Avatar = ({ identifier = 0, size }: props) => {
   return (

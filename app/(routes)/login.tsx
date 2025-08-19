@@ -28,7 +28,7 @@ const login = () => {
     const { success, data } = await retrieveUserData();
 
     if (success == false) {
-      // router.push("/(routes)/signin")
+      //router.push("/(routes)/signin");
     } else {
       setUser(data);
     }

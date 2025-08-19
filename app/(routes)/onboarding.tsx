@@ -6,7 +6,7 @@ import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import Animated, { FadeIn, FadeInUp } from "react-native-reanimated";
+import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 const Logo = require("@/assets/images/logo/logo.png");
 
 const onboarding = () => {
@@ -14,7 +14,7 @@ const onboarding = () => {
     <ScreenWrapper style={styles.container}>
       <Animated.Image entering={FadeIn} style={styles.image} source={Logo} />
 
-      <Animated.View entering={FadeInUp} style={styles.content}>
+      <Animated.View entering={FadeInDown} style={styles.content}>
         <View>
           <CustomText
             size={vh(5)}
