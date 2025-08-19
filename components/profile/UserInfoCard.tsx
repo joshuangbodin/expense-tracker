@@ -40,8 +40,6 @@ const styles = StyleSheet.create({
     backgroundColor: lightTheme.gray1,
     padding: vw(4),
     borderRadius: vw(4),
-    borderWidth: 1,
-    borderColor: lightTheme.gray2,
     marginVertical: vh(2),
   },
 

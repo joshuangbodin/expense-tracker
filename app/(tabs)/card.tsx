@@ -3,7 +3,7 @@ import CustomText from "@/components/General/ui/CustomText";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 
 const card = () => {
   return (
@@ -20,7 +20,9 @@ const card = () => {
           alignItems: "center",
         }}
       >
-        <CustomText size={vh(4)}>Coming Soon!</CustomText>
+        <CustomText color={lightTheme.primary} style={{fontWeight:"500"}} size={vh(4)}>Link your Bank Cards </CustomText>
+        <Image resizeMode="contain" source={require('@/assets/images/card/comingSoon.svg')} style={styles.image}  />
+        <CustomText color={lightTheme.Secondary} style={{fontWeight:"500"}} size={vh(3)}>Coming Soon!</CustomText>
       </View>
     </ScreenWrapper>
   );
@@ -34,4 +36,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw(3),
   },
   top: { marginVertical: vh(1) },
+  image: {
+    width:"100%",
+    height: vh(50)
+  }
 });
