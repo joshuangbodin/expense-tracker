@@ -1,3 +1,4 @@
+import { AuthContext } from "@/app_storage/App State/AuthProvider";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
@@ -5,7 +6,7 @@ import GoBack from "@/components/General/ui/GoBack";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
-import React from "react";
+import React, { useContext, useState } from "react";
 import {
   Image,
   KeyboardAvoidingView,
@@ -16,10 +17,20 @@ import {
 const AuthImage = require("@/assets/images/Auth pages/auth1.png");
 
 const signin = () => {
+  const { user, setUser } = useContext<any>(AuthContext);
+  const [name, setName] = useState("");
+
+  const HandleSave = () => {
+    if (name) {
+      setUser({ ...user, name });
+      router.push("/(routes)/signin_auth");
+    } else {
+    }
+  };
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
-        <GoBack pathname={'/(routes)/onboarding'}/>
+        <GoBack pathname={"/(routes)/onboarding"} />
       </View>
 
       <KeyboardAvoidingView behavior="padding" style={styles.form}>
@@ -43,10 +54,12 @@ const signin = () => {
 
         <TextInput
           style={styles.input}
+          value={name}
+          onChangeText={(value) => setName(value)}
           placeholderTextColor={lightTheme.gray3}
           placeholder="e.g John"
         />
-        <CustomButton onPress={() => router.push("/(routes)/signin_auth")} text="Save" />
+        <CustomButton onPress={HandleSave} text="Save" />
       </KeyboardAvoidingView>
     </ScreenWrapper>
   );

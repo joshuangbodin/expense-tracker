@@ -1,3 +1,4 @@
+import { AuthContext } from "@/app_storage/App State/AuthProvider";
 import { retrieveUserData } from "@/app_storage/user/user";
 import Avatar from "@/components/General/Avatar/Avatar";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
@@ -6,19 +7,12 @@ import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
-import { user } from "@/types/app";
 import { router } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 const login = () => {
-  const [user, setUser] = useState<user>({
-    name: "John",
-    pin: "",
-    dateCreated: "",
-    avatar: 0,
-    appLock: "",
-  });
+  const { user, setUser } = useContext<any>(AuthContext);
 
   useEffect(() => {
     getUserAuth();
@@ -26,13 +20,21 @@ const login = () => {
 
   const getUserAuth = async () => {
     const { success, data } = await retrieveUserData();
-
     if (success == false) {
-      //router.push("/(routes)/signin");
+      router.push("/(routes)/signin");
     } else {
       setUser(data);
     }
   };
+
+  if (!user) {
+    return (
+      <View>
+        {" "}
+        <CustomText>User Not Found</CustomText>
+      </View>
+    );
+  }
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
@@ -42,8 +44,10 @@ const login = () => {
         <Avatar />
 
         <CustomButton
-          onPress={() => router.push("/(tabs)/home")}
-          text={`Continue As ${user.name}`}
+          onPress={() => {
+            router.push("/(tabs)/home");
+          }}
+          text={`Continue As ${user.name} `}
         />
         <View style={styles.text}>
           <CustomText size={vh(2)} color={lightTheme.primary}>

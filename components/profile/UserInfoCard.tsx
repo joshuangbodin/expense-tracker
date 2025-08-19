@@ -5,15 +5,20 @@ import { StyleSheet, View } from "react-native";
 import Avatar from "../General/Avatar/Avatar";
 import CustomButton from "../General/ui/CustomButton";
 import CustomText from "../General/ui/CustomText";
+import { user } from "@/types/app";
 
-const UserInfoCard = () => {
+interface props{
+  user : user | any
+}
+
+const UserInfoCard = ({user}: props) => {
   return (
     <View style={styles.container}>
       <View style={styles.info}>
         <Avatar size={vh(8)} />
         <View style={styles.text}>
           <CustomText style={{ fontWeight: "500" }} size={vh(2.8)}>
-            John
+            {user.name ? user.name : "User"}
           </CustomText>
           <CustomText color={lightTheme.gray3} size={vh(2)}>
             level 1

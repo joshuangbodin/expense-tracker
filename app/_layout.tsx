@@ -1,10 +1,10 @@
-import Colors from "@/constants/Colors";
+import AuthProvider from "@/app_storage/App State/AuthProvider";
 import { Stack } from "expo-router";
 import React from "react";
 
 const _layout = () => {
   return (
-    <Colors>
+    <AuthProvider>
       <Stack
         screenOptions={{
           headerShown: false,
@@ -15,7 +15,7 @@ const _layout = () => {
         <Stack.Screen name="(routes)/signin"></Stack.Screen>
         <Stack.Screen name="(tabs)"></Stack.Screen>
       </Stack>
-    </Colors>
+    </AuthProvider>
   );
 };
 

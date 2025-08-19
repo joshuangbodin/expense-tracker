@@ -1,9 +1,9 @@
 export interface user{
     name: string 
     pin: string
-    appLock: string
     dateCreated: any
     avatar?: number
+    title?: string
 }
 
 export interface transaction{

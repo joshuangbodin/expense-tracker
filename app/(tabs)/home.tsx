@@ -1,3 +1,4 @@
+import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
@@ -7,17 +8,18 @@ import { lightTheme } from "@/constants/Colors";
 import { mocktransactions } from "@/constants/falsedata";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { Feather, FontAwesome6, Ionicons } from "@expo/vector-icons";
-import React from "react";
+import React, { useContext } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
+  const { user } = useContext<contextType | any>(AuthContext);
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
         <View>
           <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
-            Hi , Joshua
+            Hi , {user.name ? user.name : "User"}
           </CustomText>
           <CustomText color={lightTheme.gray3}>Welcome Back</CustomText>
         </View>
