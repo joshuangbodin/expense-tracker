@@ -30,7 +30,6 @@ const login = () => {
   if (!user) {
     return (
       <View>
-        {" "}
         <CustomText>User Not Found</CustomText>
       </View>
     );
@@ -45,7 +44,7 @@ const login = () => {
 
         <CustomButton
           onPress={() => {
-            router.push("/(tabs)/home");
+            router.push("/(routes)/login_auth");
           }}
           text={`Continue As ${user.name} `}
         />

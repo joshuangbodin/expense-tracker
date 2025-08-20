@@ -29,7 +29,7 @@ export const retrieveUserData = async () => {
 
     if (response) {
       const data = await JSON.parse(response);
-      return { success: true, data: { ...data, password: null } };
+      return { success: true, data: { ...data, pin: null } };
     } else {
       return { success: false, data: "User data not found" };
     }
@@ -53,14 +53,15 @@ const retrieveAuthUserData = async () => {
   }
 };
 
-export const authenticateUser = async (name: string, password: string) => {
+export const authenticateUser = async (name: string, pin: string) => {
   try {
     const authUser = await retrieveAuthUserData();
 
     if (authUser.success) {
-      if (authUser.data.name == name && authUser.data.password == password) {
+      if (authUser.data.name == name && authUser.data.pin == pin) {
         return { success: true, data: "User Verified" };
       } else {
+        console.log(pin);
         return { success: false, data: "User credentials do not match" };
       }
     } else {

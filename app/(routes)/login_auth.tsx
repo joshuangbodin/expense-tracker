@@ -1,17 +1,25 @@
+import { AuthContext } from "@/app_storage/App State/AuthProvider";
+import { authenticateUser } from "@/app_storage/user/user";
 import PassPin from "@/components/auth/PassPin";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import GoBack from "@/components/General/ui/GoBack";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import { StyleSheet, View } from "react-native";
 
 const signin_auth = () => {
-  const [pin, setPin] = useState("");
+  const { user } = useContext<any>(AuthContext);
 
-  const SaveFirstPin = (value: string) => {
-    router.push("/(tabs)/home")
+  const Submit = async (value: string) => {
+    const { success } = await authenticateUser(user.name, value);
+
+    if (success) {
+      router.push("/(tabs)/home");
+    } else {
+      console.log(user);
+    }
   };
 
   return (
@@ -20,10 +28,7 @@ const signin_auth = () => {
         <GoBack />
       </View>
 
-      <PassPin
-        HandleSubmit={SaveFirstPin}
-        prompt="Please Enter Your 4-digit Pin"
-      />
+      <PassPin HandleSubmit={Submit} prompt="Please Enter Your 4-digit Pin" />
     </ScreenWrapper>
   );
 };
