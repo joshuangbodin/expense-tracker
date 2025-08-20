@@ -3,27 +3,37 @@ import { authenticateUser } from "@/app_storage/user/user";
 import PassPin from "@/components/auth/PassPin";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import GoBack from "@/components/General/ui/GoBack";
+import ToastMessage, {
+  props,
+  setToastMessage,
+} from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-const signin_auth = () => {
+const login_auth = () => {
   const { user } = useContext<any>(AuthContext);
+  const [toast, setToast] = useState<props>({ message: "" });
 
   const Submit = async (value: string) => {
-    const { success } = await authenticateUser(user.name, value);
+    try {
+      const { success, data } = await authenticateUser(user.name, value);
 
-    if (success) {
-      router.push("/(tabs)/home");
-    } else {
-      console.log(user);
+      if (success) {
+        router.push("/(tabs)/home");
+      } else {
+        setToastMessage({ message: data }, setToast);
+      }
+    } catch (err: any) {
+      setToastMessage({ message: err.message }, setToast);
     }
   };
 
   return (
     <ScreenWrapper style={styles.container}>
+      <ToastMessage {...toast} />
       <View style={styles.top}>
         <GoBack />
       </View>
@@ -33,7 +43,7 @@ const signin_auth = () => {
   );
 };
 
-export default signin_auth;
+export default login_auth;
 
 const styles = StyleSheet.create({
   container: {

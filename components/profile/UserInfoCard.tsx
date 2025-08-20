@@ -18,7 +18,7 @@ const UserInfoCard = ({user}: props) => {
         <Avatar size={vh(8)} />
         <View style={styles.text}>
           <CustomText style={{ fontWeight: "500" }} size={vh(2.8)}>
-            {user.name ? user.name : "User"}
+            {user ? user.name : "User"}
           </CustomText>
           <CustomText color={lightTheme.gray3} size={vh(2)}>
             level 1

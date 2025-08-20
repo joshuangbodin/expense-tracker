@@ -1,8 +1,13 @@
 import AuthProvider from "@/app_storage/App State/AuthProvider";
 import { Stack } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
+interface props {
+  message: string;
+  status?: boolean;
+}
 
 const _layout = () => {
+  const [toast, setToast] = useState<props>({ message: "", status: false });
   return (
     <AuthProvider>
       <Stack

@@ -19,6 +19,7 @@ const AuthImage = require("@/assets/images/Auth pages/auth1.png");
 const signin = () => {
   const { user, setUser } = useContext<any>(AuthContext);
   const [name, setName] = useState("");
+  
 
   const HandleSave = () => {
     if (name) {

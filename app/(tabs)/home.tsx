@@ -14,12 +14,13 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
   const { user } = useContext<contextType | any>(AuthContext);
+
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
         <View>
           <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
-            Hi , {user.name ? user.name : "User"}
+            Hi , {user ?  user.name : "User"}
           </CustomText>
           <CustomText color={lightTheme.gray3}>Welcome Back</CustomText>
         </View>
@@ -56,6 +57,7 @@ const home = () => {
               name="plus-circle"
             />
           )}
+          onPress={() => {}}
           style={[
             styles.transactionbuttons,
             { backgroundColor: lightTheme.Secondary },

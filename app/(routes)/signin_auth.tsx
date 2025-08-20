@@ -4,6 +4,7 @@ import PassPin from "@/components/auth/PassPin";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
+import { props } from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
@@ -13,6 +14,7 @@ import { StyleSheet, View } from "react-native";
 const signin_auth = () => {
   const [pin, setPin] = useState("");
   const { user, setUser } = useContext<any>(AuthContext);
+  const [toast, setToast] = useState<props>({ message: "" });
 
   const SaveFirstPin = (value: string) => {
     setPin(value);
