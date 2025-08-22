@@ -9,6 +9,7 @@ export const lightTheme = {
   gray2: "#d9d9d9",
   gray3: "#757575",
   Black: "#000000",
+  red: "red"
 };
 export const darkTheme = {
   white: " #FFFFFF",
