@@ -20,7 +20,7 @@ const home = () => {
       <View style={styles.top}>
         <View>
           <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
-            Hi , {user ?  user.name : "User"}
+            Hi , {user ? user.name : "User"}
           </CustomText>
           <CustomText color={lightTheme.gray3}>Welcome Back</CustomText>
         </View>
@@ -66,32 +66,32 @@ const home = () => {
       </View>
       <View>
         <GestureHandlerRootView>
+          <View style={styles.listHeader}>
+            <CustomText style={{ fontWeight: "500" }} size={vh(2.5)}>
+              Transaction List
+            </CustomText>
+            <Pressable style={styles.details}>
+              <CustomText
+                style={{ fontWeight: "500" }}
+                color={lightTheme.primary}
+              >
+                See Details
+              </CustomText>
+              <FontAwesome6
+                color={lightTheme.primary}
+                size={vh(1.7)}
+                name="chevron-right"
+              />
+            </Pressable>
+          </View>
           <FlatList
-            ListHeaderComponent={
-              <View style={styles.listHeader}>
-                <CustomText style={{ fontWeight: "500" }} size={vh(2.5)}>
-                  Transaction List
-                </CustomText>
-                <Pressable style={styles.details}>
-                  <CustomText
-                    style={{ fontWeight: "500" }}
-                    color={lightTheme.primary}
-                  >
-                    See Details
-                  </CustomText>
-                  <FontAwesome6
-                    color={lightTheme.primary}
-                    size={vh(1.7)}
-                    name="chevron-right"
-                  />
-                </Pressable>
-              </View>
-            }
+            ListFooterComponent={<View style={{ height: vh(10) }}/>}
             data={mocktransactions}
             showsVerticalScrollIndicator={false}
             renderItem={({ item, index }) => (
               <TransactionCard key={index} {...item} />
             )}
+            style={styles.list}
           />
         </GestureHandlerRootView>
       </View>
@@ -133,5 +133,10 @@ const styles = StyleSheet.create({
     height: vh(5.5),
     width: "100%",
     borderRadius: 1000,
+  },
+
+  list: {
+    height: "auto",
+    maxHeight: vh(40),
   },
 });
