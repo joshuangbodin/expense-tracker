@@ -1,3 +1,5 @@
+import { ReactNode } from "react"
+
 export interface user{
     name: string 
     pin: string
@@ -8,4 +10,10 @@ export interface user{
 
 export interface transaction{
     
+}
+
+export interface category{
+    name: string 
+    color: string
+    logo: () => ReactNode
 }

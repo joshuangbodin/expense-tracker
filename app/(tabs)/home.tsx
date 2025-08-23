@@ -8,6 +8,7 @@ import { lightTheme } from "@/constants/Colors";
 import { mocktransactions } from "@/constants/falsedata";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { Feather, FontAwesome6, Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React, { useContext } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -57,7 +58,7 @@ const home = () => {
               name="plus-circle"
             />
           )}
-          onPress={() => {}}
+          onPress={() => {router.push("/(routes)/new")}}
           style={[
             styles.transactionbuttons,
             { backgroundColor: lightTheme.Secondary },
