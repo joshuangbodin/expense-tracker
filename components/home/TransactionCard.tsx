@@ -1,10 +1,16 @@
 import { vh, vw } from "@/helpers/responsivesizes";
-import React from "react";
-import { StyleSheet, View } from "react-native";
+import React, { useContext } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 
+import {
+  TransactionContext,
+  TransactioncontextType,
+} from "@/app_storage/App State/TransactionsProvider";
+import { deleteTransaction } from "@/app_storage/transactions/transaction";
 import { lightTheme } from "@/constants/Colors";
 import { formatCurrency } from "@/helpers/pricecustomization";
+import { transaction } from "@/types/app";
 import { Feather, FontAwesome } from "@expo/vector-icons";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -15,24 +21,26 @@ import Animated, {
 
 const THRESH_HOLD = -1 * vw(50);
 
-interface transaction {
-  name: string;
-  amount: number;
-  time: string;
-  type: string;
-}
-
-const TransactionCard = ({ name, amount, time, type }: transaction) => {
+const TransactionCard = ({
+  name,
+  amount,
+  category,
+  description,
+  dateCreated,
+  type,
+}: transaction) => {
   const transX = useSharedValue(0);
   const deleteWidth = useSharedValue(0);
   const display = useSharedValue<"flex" | "none">("flex");
+  const { list, setList } = useContext<TransactioncontextType | any>(
+    TransactionContext
+  );
 
   const swipeGesture = Gesture.Pan()
     .onUpdate((event) => {
       if (event.translationX < 0) {
-        transX.value = event.translationX;
-        if (event.translationX < -vh(10))
-          deleteWidth.value = -1 * event.translationX;
+        if (transX.value > THRESH_HOLD) transX.value = event.translationX;
+        if (event.translationX < -vh(10)) deleteWidth.value = -1 * transX.value;
       } else {
         transX.value = 0;
         deleteWidth.value = 0;
@@ -46,9 +54,25 @@ const TransactionCard = ({ name, amount, time, type }: transaction) => {
           transX.value = -vh(10);
         }
       } else {
-        display.value = "none";
       }
     });
+
+  const deleteHandler = async () => {
+    const { data, success } = await deleteTransaction({
+      name,
+      amount,
+      category,
+      description,
+      dateCreated,
+      type,
+    });
+    if (success) {
+      transX.value = 0;
+      deleteWidth.value = 0;
+      display.value = "flex";
+      setList(data);
+    }
+  };
 
   const animatedStyles = useAnimatedStyle(() => {
     return {
@@ -87,12 +111,14 @@ const TransactionCard = ({ name, amount, time, type }: transaction) => {
             </CustomText>
           </View>
           <View style={styles.textup}>
-            <CustomText color={lightTheme.gray3}>{time}</CustomText>
+            <CustomText color={lightTheme.gray3}>{dateCreated}</CustomText>
             <CustomText color={lightTheme.gray3}>{type}</CustomText>
           </View>
         </View>
         <Animated.View style={[styles.delete, deleteStyles]}>
-          <FontAwesome color={lightTheme.white} size={vh(3)} name="trash" />
+          <Pressable onPress={deleteHandler} style={styles.deleteButton}>
+            <FontAwesome color={lightTheme.white} size={vh(3)} name="trash" />
+          </Pressable>
         </Animated.View>
       </Animated.View>
     </GestureDetector>
@@ -107,9 +133,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingVertical: vh(1.5),
-    paddingHorizontal: vw(1),
+    paddingHorizontal: vw(2),
     gap: vw(3),
-    borderRadius: vw(4),
     position: "relative",
   },
   left: {
@@ -137,11 +162,17 @@ const styles = StyleSheet.create({
     backgroundColor: lightTheme.red,
     width: vh(10),
     height: "100%",
-    borderRadius: vw(2),
     justifyContent: "center",
     alignItems: "center",
     marginLeft: vw(2),
     position: "absolute",
     right: -vh(8),
+  },
+  deleteButton: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: lightTheme.primary,
+    width: "100%",
   },
 });

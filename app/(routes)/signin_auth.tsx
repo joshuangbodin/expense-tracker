@@ -1,4 +1,5 @@
 import { AuthContext } from "@/app_storage/App State/AuthProvider";
+import { createTransactionList } from "@/app_storage/transactions/transaction";
 import { storeUserData } from "@/app_storage/user/user";
 import PassPin from "@/components/auth/PassPin";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
@@ -27,6 +28,7 @@ const signin_auth = () => {
       const { success, data } = await storeUserData({ ...user, pin });
 
       console.log(data);
+      await createTransactionList()
       if (success) router.push("/(tabs)/home");
     }
   };

@@ -1,23 +1,52 @@
 import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
+import {
+  TransactionContext,
+  TransactioncontextType,
+} from "@/app_storage/App State/TransactionsProvider";
+import { retrieveTransactionList } from "@/app_storage/transactions/transaction";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
 import AmountDisplay from "@/components/home/AmountDisplay";
 import TransactionCard from "@/components/home/TransactionCard";
+import ToastMessage, {
+  props,
+  setToastMessage,
+} from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
 import { mocktransactions } from "@/constants/falsedata";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { Feather, FontAwesome6, Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
+  const [toast, setToast] = useState<props>({ message: "" });
   const { user } = useContext<contextType | any>(AuthContext);
+
+  const { list, setList } = useContext<TransactioncontextType | any>(
+    TransactionContext
+  );
+
+  useEffect(() => {
+    InitializeTransactionList();
+  }, []);
+
+  const InitializeTransactionList = async () => {
+   const { data, success } = await retrieveTransactionList();
+
+    if (success) {
+      console.log(data , list);
+
+      setList(data)
+    } 
+  };
 
   return (
     <ScreenWrapper style={styles.container}>
+      <ToastMessage {...toast} />
       <View style={styles.top}>
         <View>
           <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
@@ -58,7 +87,9 @@ const home = () => {
               name="plus-circle"
             />
           )}
-          onPress={() => {router.push("/(routes)/new")}}
+          onPress={() => {
+            router.push("/(routes)/new");
+          }}
           style={[
             styles.transactionbuttons,
             { backgroundColor: lightTheme.Secondary },
@@ -86,8 +117,8 @@ const home = () => {
             </Pressable>
           </View>
           <FlatList
-            ListFooterComponent={<View style={{ height: vh(10) }}/>}
-            data={mocktransactions}
+            ListFooterComponent={<View style={{ height: vh(10) }} />}
+            data={list}
             showsVerticalScrollIndicator={false}
             renderItem={({ item, index }) => (
               <TransactionCard key={index} {...item} />

@@ -1,25 +1,23 @@
 import AuthProvider from "@/app_storage/App State/AuthProvider";
+import TransactionsProvider from "@/app_storage/App State/TransactionsProvider";
 import { Stack } from "expo-router";
-import React, { useState } from "react";
-interface props {
-  message: string;
-  status?: boolean;
-}
+import React from "react";
 
 const _layout = () => {
-  const [toast, setToast] = useState<props>({ message: "", status: false });
   return (
     <AuthProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      >
-        <Stack.Screen name="index"></Stack.Screen>
-        <Stack.Screen name="(routes)/onboarding"></Stack.Screen>
-        <Stack.Screen name="(routes)/signin"></Stack.Screen>
-        <Stack.Screen name="(tabs)"></Stack.Screen>
-      </Stack>
+      <TransactionsProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        >
+          <Stack.Screen name="index"></Stack.Screen>
+          <Stack.Screen name="(routes)/onboarding"></Stack.Screen>
+          <Stack.Screen name="(routes)/signin"></Stack.Screen>
+          <Stack.Screen name="(tabs)"></Stack.Screen>
+        </Stack>
+      </TransactionsProvider>
     </AuthProvider>
   );
 };

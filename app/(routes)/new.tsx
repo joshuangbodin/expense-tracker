@@ -1,3 +1,8 @@
+import {
+  TransactionContext,
+  TransactioncontextType,
+} from "@/app_storage/App State/TransactionsProvider";
+import { addNewTransaction } from "@/app_storage/transactions/transaction";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
@@ -10,17 +15,21 @@ import ToastMessage, {
 import { lightTheme } from "@/constants/Colors";
 import { expenseCategories, incomeCategories } from "@/constants/data";
 import { vh, vw } from "@/helpers/responsivesizes";
-import React, { useState } from "react";
+import { router } from "expo-router";
+import React, { useContext, useState } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { TextInput } from "react-native-gesture-handler";
 
 const newEntry = () => {
   const [toast, setToast] = useState<props>({ message: "" });
   const [name, setName] = useState("");
-  const [amount, setAmount] = useState<Number>();
+  const [amount, setAmount] = useState<number>();
   const [description, setDescription] = useState("");
   const [type, setType] = useState<"Income" | "Expense">("Income");
   const [category, setCategory] = useState("");
+  const { setList } = useContext<TransactioncontextType | any>(
+    TransactionContext
+  );
 
   const createTransaction = async () => {
     if (!name || !amount || !category) {
@@ -41,10 +50,34 @@ const newEntry = () => {
           { message: "Please select a transaction category" },
           setToast
         );
-        return
+      return;
     }
-    const dateCreated = new Date().toLocaleString()
-    console.log({name , amount , description, type, category , dateCreated})
+    const dateCreated = new Date().toLocaleString();
+    const submitteddata = {
+      name,
+      amount,
+      description,
+      type,
+      category,
+      dateCreated,
+    };
+
+    try {
+      const { data, success } = await addNewTransaction(submitteddata);
+
+      if (success) {
+        setList(data);
+        setAmount(0);
+        setCategory("");
+        setDescription("");
+        setName("");
+        router.push("/(tabs)/home");
+      } else {
+        setToastMessage({ message: data }, setToast);
+      }
+    } catch (err) {
+      console.log(err);
+    }
   };
   return (
     <ScreenWrapper style={styles.container}>

@@ -9,7 +9,12 @@ export interface user{
 }
 
 export interface transaction{
-    
+    name:string 
+    amount:number 
+    description?:string
+    type:'Income'|'Expense'
+    category:string 
+    dateCreated:string
 }
 
 export interface category{
