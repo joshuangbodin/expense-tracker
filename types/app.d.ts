@@ -20,5 +20,5 @@ export interface transaction{
 export interface category{
     name: string 
     color: string
-    logo: () => ReactNode
+    logo: (color?: string) => ReactNode
 }

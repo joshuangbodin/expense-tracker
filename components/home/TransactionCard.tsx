@@ -9,9 +9,10 @@ import {
 } from "@/app_storage/App State/TransactionsProvider";
 import { deleteTransaction } from "@/app_storage/transactions/transaction";
 import { lightTheme } from "@/constants/Colors";
+import { ReturnCategoryLogo } from "@/constants/data";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { transaction } from "@/types/app";
-import { Feather, FontAwesome } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   interpolateColor,
@@ -95,11 +96,13 @@ const TransactionCard = ({
     };
   });
 
+  const { logo, color } = ReturnCategoryLogo({ name: category, type });
+
   return (
     <GestureDetector gesture={swipeGesture}>
       <Animated.View style={[styles.container, animatedStyles]}>
-        <View style={styles.left}>
-          <Feather size={vh(2.5)} color={lightTheme.primary} name="droplet" />
+        <View style={[styles.left, { backgroundColor: color }]}>
+          {logo(lightTheme.white)}
         </View>
         <View style={styles.right}>
           <View style={styles.textup}>

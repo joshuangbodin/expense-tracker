@@ -10,12 +10,11 @@ interface labelProps {
   color: string;
 }
 
-const DonutChart = () => {
-  const data = [
-    { value: 54, color: lightTheme.gray3, text: "utilities" },
-    { value: 74, color: lightTheme.primary, text: "utilities" },
-    { value: 27, color: lightTheme.Black, text: "utilities" },
-  ];
+interface props {
+  data: any;
+}
+
+const DonutChart = ({ data }: props) => {
   return (
     <View style={styles.chartContainer}>
       <PieChart
@@ -26,9 +25,14 @@ const DonutChart = () => {
         donut
       />
       <View style={styles.labelList}>
-        {data.map((item, index) => (
-          <Label key={index} {...item} />
-        ))}
+        {data.map(
+          (
+            item: React.JSX.IntrinsicAttributes & labelProps,
+            index: React.Key | null | undefined
+          ) => (
+            <Label key={index} {...item} />
+          )
+        )}
       </View>
     </View>
   );
@@ -49,7 +53,7 @@ const styles = StyleSheet.create({
   chartContainer: {
     justifyContent: "flex-end",
     alignItems: "center",
-    height: vh(45),
+    minHeight: vh(50),
   },
 
   label: {
@@ -61,7 +65,7 @@ const styles = StyleSheet.create({
     width: vh(2),
     height: vh(2),
     borderRadius: vh(0.4),
-    backgroundColor: lightTheme.gray1
+    backgroundColor: lightTheme.gray1,
   },
   labelList: {
     flexWrap: "wrap",
@@ -69,5 +73,6 @@ const styles = StyleSheet.create({
     gap: vw(4),
     height: vh(10),
     marginTop: vh(2),
+    marginBottom: vh(5),
   },
 });

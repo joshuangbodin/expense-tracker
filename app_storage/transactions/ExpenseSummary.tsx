@@ -1,3 +1,4 @@
+import { expenseCategories } from "@/constants/data";
 import { transaction } from "@/types/app";
 
 export const CalculateExpenseSummary = (list: transaction[]) => {
@@ -16,4 +17,30 @@ export const CalculateExpenseSummary = (list: transaction[]) => {
   total = income - expense;
 
   return { total, expense, income };
+};
+
+export const GetChartData = (list: transaction[]) => {
+  let CategorySum: any[] = [];
+  let summary = CalculateExpenseSummary(list)
+
+  expenseCategories.forEach((category) => {
+    let sum = 0;
+    list.forEach((transaction) => {
+      if (category.name == transaction.category) {
+        sum = sum + transaction.amount;
+      }
+    });
+
+    CategorySum = [
+      ...CategorySum,
+      { value: sum, text: category.name, color: category.color },
+    ];
+  });
+
+  CategorySum = [
+      ...CategorySum,
+      { value: CalculateExpenseSummary(list).income, text: 'income', color: 'black' },
+    ];
+
+  return CategorySum;
 };

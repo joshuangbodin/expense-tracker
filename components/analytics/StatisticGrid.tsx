@@ -13,7 +13,11 @@ interface Statprops {
 const StatisticGrid = () => {
   return (
     <View>
-      <CustomText size={vh(2)} color={lightTheme.gray3}>
+      <CustomText
+        style={{ textAlign: "center" }}
+        size={vh(2)}
+        color={lightTheme.gray3}
+      >
         Transaction Data
       </CustomText>
 
@@ -52,13 +56,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     paddingVertical: vh(2),
-    marginBottom: vh(10)
+    marginBottom: vh(10),
   },
   gridColumn: {
     width: vw(45),
     height: vh(20),
     gap: vh(2),
-    paddingBottom: vh(2)
+    paddingBottom: vh(2),
   },
   statCard: {
     width: "100%",
