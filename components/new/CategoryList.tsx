@@ -24,7 +24,8 @@ const CategoryList = ({ data, active, setCategory }: props) => {
             },
           ]}
         >
-          <CustomText>{category.name}</CustomText>
+          {category.logo()}
+          <CustomText  size={vh(2)}>{category.name}</CustomText>
         </Pressable>
       ))}
     </View>
@@ -43,6 +44,10 @@ const styles = StyleSheet.create({
   listitems: {
     padding: vh(1),
     backgroundColor: lightTheme.gray1,
-    borderRadius: vw(3)
+    borderRadius: vw(3),
+    flexDirection: "row",
+    gap: vw(2),
+    justifyContent:"center",
+    alignItems:"center"
   },
 });

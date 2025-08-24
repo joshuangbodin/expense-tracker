@@ -42,10 +42,10 @@ const Toggle = ({ leftClick, rightClick }: props) => {
       ></Animated.View>
 
       <Pressable onPress={HandleLeftClick} style={styles.pressable}>
-        <CustomText>Income</CustomText>
+        <CustomText size={vh(2)}>Income</CustomText>
       </Pressable>
       <Pressable onPress={HandleRightClick} style={styles.pressable}>
-        <CustomText>Expense</CustomText>
+        <CustomText size={vh(2)}>Expense</CustomText>
       </Pressable>
     </View>
   );

@@ -55,7 +55,7 @@ const newEntry = () => {
         />
 
         <View>
-          <CustomText color={lightTheme.gray3}>Category</CustomText>
+          <CustomText size={vh(2)} color={lightTheme.gray3}>Category</CustomText>
           <Toggle
             leftClick={() => {
               setType("Income");
@@ -100,6 +100,6 @@ const styles = StyleSheet.create({
     borderRadius: vh(1.7),
     marginVertical: vh(1),
     paddingHorizontal: 20,
-    fontSize: vh(1.8),
+    fontSize: vh(1.9),
   },
 });
