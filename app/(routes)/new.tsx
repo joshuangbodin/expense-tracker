@@ -3,6 +3,10 @@ import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
 import CategoryList from "@/components/new/CategoryList";
 import Toggle from "@/components/new/Toggle";
+import ToastMessage, {
+  props,
+  setToastMessage,
+} from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
 import { expenseCategories, incomeCategories } from "@/constants/data";
 import { vh, vw } from "@/helpers/responsivesizes";
@@ -11,18 +15,45 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { TextInput } from "react-native-gesture-handler";
 
 const newEntry = () => {
+  const [toast, setToast] = useState<props>({ message: "" });
   const [name, setName] = useState("");
   const [amount, setAmount] = useState<Number>();
   const [description, setDescription] = useState("");
   const [type, setType] = useState<"Income" | "Expense">("Income");
   const [category, setCategory] = useState("");
+
+  const createTransaction = async () => {
+    if (!name || !amount || !category) {
+      if (!name && !amount && !category)
+        setToastMessage(
+          { message: "Please provide the required Information" },
+          setToast
+        );
+      else if (!name)
+        setToastMessage(
+          { message: "Please provide transaction name" },
+          setToast
+        );
+      else if (!amount)
+        setToastMessage({ message: "Amount not Specified" }, setToast);
+      else if (!category)
+        setToastMessage(
+          { message: "Please select a transaction category" },
+          setToast
+        );
+        return
+    }
+    const dateCreated = new Date().toLocaleString()
+    console.log({name , amount , description, type, category , dateCreated})
+  };
   return (
     <ScreenWrapper style={styles.container}>
+      <ToastMessage {...toast} />
       {/* top */}
       <View style={styles.top}>
         <GoBack />
         <CustomText size={vh(3)}>New Entry</CustomText>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={createTransaction}>
           <CustomText color={lightTheme.Secondary} size={vh(2.2)}>
             Save
           </CustomText>
@@ -55,7 +86,9 @@ const newEntry = () => {
         />
 
         <View>
-          <CustomText size={vh(2)} color={lightTheme.gray3}>Category</CustomText>
+          <CustomText size={vh(2)} color={lightTheme.gray3}>
+            Category
+          </CustomText>
           <Toggle
             leftClick={() => {
               setType("Income");
