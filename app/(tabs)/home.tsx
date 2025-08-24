@@ -9,12 +9,8 @@ import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
 import AmountDisplay from "@/components/home/AmountDisplay";
 import TransactionCard from "@/components/home/TransactionCard";
-import ToastMessage, {
-  props,
-  setToastMessage,
-} from "@/components/Toast/ToastMessage";
+import ToastMessage, { props } from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
-import { mocktransactions } from "@/constants/falsedata";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { Feather, FontAwesome6, Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -35,13 +31,13 @@ const home = () => {
   }, []);
 
   const InitializeTransactionList = async () => {
-   const { data, success } = await retrieveTransactionList();
+    const { data, success } = await retrieveTransactionList();
 
     if (success) {
-      console.log(data , list);
+      console.log(data, list);
 
-      setList(data)
-    } 
+      setList(data);
+    }
   };
 
   return (
