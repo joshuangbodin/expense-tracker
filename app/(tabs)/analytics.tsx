@@ -14,7 +14,6 @@ import { ScrollView, StyleSheet, View } from "react-native";
 
 const analytics = () => {
   const { list } = useContext<TransactioncontextType | any>(TransactionContext);
-  console.log(GetChartData(list))
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
@@ -29,7 +28,7 @@ const analytics = () => {
         showsVerticalScrollIndicator={false}
       >
         <DonutChart data={GetChartData(list)} />
-        <StatisticGrid />
+        <StatisticGrid data={list} />
         <View style={{ height: vh(30) }} />
       </ScrollView>
     </ScreenWrapper>

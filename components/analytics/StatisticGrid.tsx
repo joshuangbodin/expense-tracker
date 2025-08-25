@@ -1,16 +1,26 @@
+import { GetTransactionAnalytics } from "@/app_storage/transactions/ExpenseSummary";
 import { lightTheme } from "@/constants/Colors";
+import { formatCurrency } from "@/helpers/pricecustomization";
 import { vh, vw } from "@/helpers/responsivesizes";
+import { transaction } from "@/types/app";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 
 interface Statprops {
   title: string;
-  value: string;
-  unit: string;
+  value: string | number;
+  unit?: string;
+  height?: number;
 }
 
-const StatisticGrid = () => {
+interface props {
+  data: transaction[];
+}
+
+const StatisticGrid = ({ data }: props) => {
+  const { NumberOfTransactions, highestCategory, profit, highestSum } =
+    GetTransactionAnalytics(data);
   return (
     <View>
       <CustomText
@@ -23,20 +33,36 @@ const StatisticGrid = () => {
 
       <View style={styles.gridContainer}>
         <View style={styles.gridColumn}>
-          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
-          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
+          <StatCard
+            value={NumberOfTransactions}
+            height={vh(20)}
+            title="No Of Transactions"
+          />
+          <StatCard
+            value={highestCategory}
+            height={vh(30)}
+            title="Highest Expense Category"
+          />
         </View>
         <View style={styles.gridColumn}>
-          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
-          <StatCard value={"334"} unit={"kg"} title="Highest Expense" />
+          <StatCard
+            value={formatCurrency(profit, true)}
+            
+            title="Profit/Loss"
+          />
+          <StatCard
+            value={formatCurrency(highestSum, true)}
+            
+            title={`${highestCategory} Category Amount`}
+          />
         </View>
       </View>
     </View>
   );
 };
-const StatCard = ({ title, value, unit }: Statprops) => {
+const StatCard = ({ title, value, unit , height=vh(25) }: Statprops) => {
   return (
-    <View style={[styles.statCard]}>
+    <View style={[styles.statCard , {height}]}>
       <CustomText color={lightTheme.gray3} size={vh(2)}>
         {title}
       </CustomText>
@@ -66,7 +92,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     width: "100%",
-    minHeight: vh(25),
+    minHeight: vh(20),
     backgroundColor: lightTheme.gray1,
     paddingVertical: vh(3),
     paddingHorizontal: vw(3),

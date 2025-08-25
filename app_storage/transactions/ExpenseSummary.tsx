@@ -21,7 +21,6 @@ export const CalculateExpenseSummary = (list: transaction[]) => {
 
 export const GetChartData = (list: transaction[]) => {
   let CategorySum: any[] = [];
-  let summary = CalculateExpenseSummary(list)
 
   expenseCategories.forEach((category) => {
     let sum = 0;
@@ -38,9 +37,32 @@ export const GetChartData = (list: transaction[]) => {
   });
 
   CategorySum = [
-      ...CategorySum,
-      { value: CalculateExpenseSummary(list).income, text: 'income', color: 'black' },
-    ];
+    ...CategorySum,
+    {
+      value: CalculateExpenseSummary(list).income,
+      text: "income",
+      color: "black",
+    },
+  ];
 
   return CategorySum;
+};
+
+export const GetTransactionAnalytics = (list: transaction[]) => {
+  const profit = CalculateExpenseSummary(list).total;
+  let highestSum = 0;
+  let highestCategory = "";
+
+  const CategoryList = GetChartData(list);
+
+  CategoryList.forEach((category) => {
+    if (category.value > highestSum && category.text !== "income") {
+      highestSum = category.value;
+      highestCategory = category.text;
+    }
+  });
+
+  const NumberOfTransactions = list.length;
+
+  return { profit, highestCategory, NumberOfTransactions, highestSum };
 };

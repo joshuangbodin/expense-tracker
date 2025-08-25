@@ -8,6 +8,7 @@ import CustomText from "../General/ui/CustomText";
 interface labelProps {
   text: string;
   color: string;
+  value: number;
 }
 
 interface props {
@@ -40,7 +41,8 @@ const DonutChart = ({ data }: props) => {
 
 export default DonutChart;
 
-const Label = ({ text, color }: labelProps) => {
+const Label = ({ text, color, value }: labelProps) => {
+  if (value == 0) return;
   return (
     <View style={styles.label}>
       <View style={[styles.labelColorBox, { backgroundColor: color }]} />
@@ -74,5 +76,7 @@ const styles = StyleSheet.create({
     height: vh(10),
     marginTop: vh(2),
     marginBottom: vh(5),
+    alignItems:"center",
+    justifyContent: "center"
   },
 });

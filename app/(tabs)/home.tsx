@@ -34,8 +34,6 @@ const home = () => {
     const { data, success } = await retrieveTransactionList();
 
     if (success) {
-      console.log(data, list);
-
       setList(data);
     }
   };
