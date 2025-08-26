@@ -1,5 +1,6 @@
 import React, { createContext, ReactNode, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { green } from "react-native-reanimated/lib/typescript/Colors";
 
 export const lightTheme = {
   white: "#FFFFFF",
@@ -9,7 +10,8 @@ export const lightTheme = {
   gray2: "#d9d9d9",
   gray3: "#757575",
   Black: "#000000",
-  red: "red"
+  red: "red",
+  green:"green",
 };
 
 

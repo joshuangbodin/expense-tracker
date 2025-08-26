@@ -1,6 +1,6 @@
 import { vh, vw } from "@/helpers/responsivesizes";
 import React, { useContext } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, TouchableOpacity, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 
 import {
@@ -19,6 +19,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
+import { router } from "expo-router";
 
 const THRESH_HOLD = -1 * vw(50);
 
@@ -99,32 +100,39 @@ const TransactionCard = ({
   const { logo, color } = ReturnCategoryLogo({ name: category, type });
 
   return (
-    <GestureDetector gesture={swipeGesture}>
-      <Animated.View style={[styles.container, animatedStyles]}>
-        <View style={[styles.left, { backgroundColor: color }]}>
-          {logo(lightTheme.white)}
-        </View>
-        <View style={styles.right}>
-          <View style={styles.textup}>
-            <CustomText style={{ fontWeight: "500" }} size={vh(2)}>
-              {name}
-            </CustomText>
-            <CustomText style={{ fontWeight: "500" }} size={vh(2.2)}>
-              {formatCurrency(amount)}
-            </CustomText>
+    <TouchableOpacity onPress={()=> router.push({pathname: '/(routes)/view' , params:{ name,
+      amount,
+      category,
+      description,
+      dateCreated,
+      type,}})}>
+      <GestureDetector gesture={swipeGesture}>
+        <Animated.View style={[styles.container, animatedStyles]}>
+          <View style={[styles.left, { backgroundColor: color }]}>
+            {logo(lightTheme.white)}
           </View>
-          <View style={styles.textup}>
-            <CustomText color={lightTheme.gray3}>{dateCreated}</CustomText>
-            <CustomText color={lightTheme.gray3}>{type}</CustomText>
+          <View style={styles.right}>
+            <View style={styles.textup}>
+              <CustomText style={{ fontWeight: "500" }} size={vh(2)}>
+                {name}
+              </CustomText>
+              <CustomText style={{ fontWeight: "500" }} size={vh(2.2)}>
+                {formatCurrency(amount)}
+              </CustomText>
+            </View>
+            <View style={styles.textup}>
+              <CustomText color={lightTheme.gray3}>{dateCreated}</CustomText>
+              <CustomText color={lightTheme.gray3}>{type}</CustomText>
+            </View>
           </View>
-        </View>
-        <Animated.View style={[styles.delete, deleteStyles]}>
-          <Pressable onPress={deleteHandler} style={styles.deleteButton}>
-            <FontAwesome color={lightTheme.white} size={vh(3)} name="trash" />
-          </Pressable>
+          <Animated.View style={[styles.delete, deleteStyles]}>
+            <Pressable onPress={deleteHandler} style={styles.deleteButton}>
+              <FontAwesome color={lightTheme.white} size={vh(3)} name="trash" />
+            </Pressable>
+          </Animated.View>
         </Animated.View>
-      </Animated.View>
-    </GestureDetector>
+      </GestureDetector>
+    </TouchableOpacity>
   );
 };
 
