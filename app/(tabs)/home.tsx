@@ -114,19 +114,6 @@ const home = () => {
               <CustomText style={{ fontWeight: "500" }} size={vh(2.5)}>
                 Transaction List
               </CustomText>
-              <Pressable style={styles.details}>
-                <CustomText
-                  style={{ fontWeight: "500" }}
-                  color={lightTheme.primary}
-                >
-                  See Details
-                </CustomText>
-                <FontAwesome6
-                  color={lightTheme.primary}
-                  size={vh(1.7)}
-                  name="chevron-right"
-                />
-              </Pressable>
             </View>
             <FlatList
               ListFooterComponent={<View style={{ height: vh(10) }} />}
