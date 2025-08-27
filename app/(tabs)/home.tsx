@@ -55,6 +55,7 @@ const home = () => {
 
   return (
     <ScreenWrapper style={styles.container}>
+      
       <ToastMessage {...toast} />
       <View style={styles.top}>
         <View>
