@@ -13,7 +13,7 @@ import { ReturnCategoryLogo } from "@/constants/data";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { transaction } from "@/types/app";
 import { FontAwesome } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import React, { useContext } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -42,6 +42,7 @@ const view = () => {
 
     if (success) {
       setList(data);
+      router.push('/(tabs)/home')
     }
   };
 
