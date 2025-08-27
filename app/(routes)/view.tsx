@@ -48,7 +48,7 @@ const view = () => {
 
   const categoryInfo = ReturnCategoryLogo({ name: String(category), type: type })
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <View style={styles.top}>
         <GoBack />
         <CustomText size={vh(3)}>{name}</CustomText>
@@ -87,7 +87,7 @@ const view = () => {
         </View>
       )}
 
-      <CustomButton style={{backgroundColor:lightTheme.red}} text="Delete Transaction" onPress={DeleteTransaction} />
+      <CustomButton style={{backgroundColor:lightTheme.red , height:vh(6)}} text="Delete Transaction" onPress={DeleteTransaction} />
     </ScreenWrapper>
   );
 };

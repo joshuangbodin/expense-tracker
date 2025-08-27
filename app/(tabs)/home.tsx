@@ -1,5 +1,5 @@
 import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
-import HiddenProvider, { HiddenContext } from "@/app_storage/App State/hidden";
+import HiddenProvider from "@/app_storage/App State/hidden";
 import {
   TransactionContext,
   TransactioncontextType,
@@ -15,16 +15,15 @@ import TransactionCard from "@/components/home/TransactionCard";
 import ToastMessage, { props } from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
-import { Feather, FontAwesome6 } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
-  const [toast, setToast] = useState<props>({ message: "" });
+  const [toast] = useState<props>({ message: "" });
   const { user, setUser } = useContext<contextType | any>(AuthContext);
- 
 
   const { list, setList } = useContext<TransactioncontextType | any>(
     TransactionContext
@@ -56,7 +55,7 @@ const home = () => {
   };
 
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <HiddenProvider>
         <ToastMessage {...toast} />
         <View style={styles.top}>
@@ -134,11 +133,6 @@ const home = () => {
 export default home;
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: lightTheme.white,
-    paddingHorizontal: vw(3),
-  },
-
   top: {
     flexDirection: "row",
     justifyContent: "space-between",

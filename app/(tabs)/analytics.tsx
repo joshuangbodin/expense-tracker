@@ -7,15 +7,14 @@ import DonutChart from "@/components/analytics/DonutChart";
 import StatisticGrid from "@/components/analytics/StatisticGrid";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
-import { lightTheme } from "@/constants/Colors";
-import { vh, vw } from "@/helpers/responsivesizes";
+import { vh } from "@/helpers/responsivesizes";
 import React, { useContext } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 const analytics = () => {
   const { list } = useContext<TransactioncontextType | any>(TransactionContext);
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <View style={styles.top}>
         <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
           Analytics
@@ -39,10 +38,7 @@ export default analytics;
 
 const styles = StyleSheet.create({
   top: { marginVertical: vh(1) },
-  container: {
-    backgroundColor: lightTheme.white,
-    paddingHorizontal: vw(3),
-  },
+
   scrollcontainer: {
     width: "100%",
     height: "100%",

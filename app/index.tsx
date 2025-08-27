@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
     backgroundColor: lightTheme.primary,
     justifyContent: "center",
     alignItems: "center",
+    paddingHorizontal: 0,
   },
 
   image: {

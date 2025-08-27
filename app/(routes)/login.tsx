@@ -35,7 +35,7 @@ const login = () => {
     );
   }
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <View style={styles.top}>
         <GoBack />
       </View>

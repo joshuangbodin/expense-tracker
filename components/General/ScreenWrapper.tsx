@@ -1,6 +1,8 @@
 import { StyleSheet } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { lightTheme } from "@/constants/Colors";
+import { vw } from "@/helpers/responsivesizes";
 
 interface props {
   children?: React.ReactNode;
@@ -17,6 +19,9 @@ export default ScreenWrapper;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-  },
+      flex:1,
+      position: "relative",
+      backgroundColor: lightTheme.white,
+      paddingHorizontal: vw(3),
+    }
 });

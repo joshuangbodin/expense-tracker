@@ -85,8 +85,6 @@ export default edit_profile;
 const styles = StyleSheet.create({
   container: {
     position: "relative",
-    backgroundColor: lightTheme.white,
-    paddingHorizontal: vw(3),
   },
   top: {
     marginVertical: vh(1.5),

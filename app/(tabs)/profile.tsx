@@ -3,14 +3,14 @@ import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
 import UserInfoCard from "@/components/profile/UserInfoCard";
 import { lightTheme } from "@/constants/Colors";
-import { vh, vw } from "@/helpers/responsivesizes";
+import { vh } from "@/helpers/responsivesizes";
 import React, { useContext } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 const profile = () => {
   const { user } = useContext<contextType | any>(AuthContext);
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <View style={styles.top}>
         <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
           Profile
@@ -36,9 +36,5 @@ const profile = () => {
 export default profile;
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: lightTheme.white,
-    paddingHorizontal: vw(3),
-  },
   top: { marginVertical: vh(1) },
 });

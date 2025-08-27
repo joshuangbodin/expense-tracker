@@ -10,9 +10,16 @@ const _layout = () => {
         <Stack
           screenOptions={{
             headerShown: false,
+            statusBarStyle: "auto",
+            animation: "fade",
           }}
         >
-          <Stack.Screen name="index"></Stack.Screen>
+          <Stack.Screen
+            options={{
+              statusBarHidden: true,
+            }}
+            name="index"
+          ></Stack.Screen>
           <Stack.Screen name="(routes)/onboarding"></Stack.Screen>
           <Stack.Screen name="(routes)/signin"></Stack.Screen>
           <Stack.Screen name="(tabs)"></Stack.Screen>

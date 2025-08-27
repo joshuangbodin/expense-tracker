@@ -32,7 +32,7 @@ const login_auth = () => {
   };
 
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <ToastMessage {...toast} />
       <View style={styles.top}>
         <GoBack />

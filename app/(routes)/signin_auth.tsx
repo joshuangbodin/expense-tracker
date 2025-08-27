@@ -34,7 +34,7 @@ const signin_auth = () => {
   };
 
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <View style={styles.top}>
         <GoBack />
       </View>

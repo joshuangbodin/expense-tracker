@@ -80,7 +80,7 @@ const newEntry = () => {
     }
   };
   return (
-    <ScreenWrapper style={styles.container}>
+    <ScreenWrapper>
       <ToastMessage {...toast} />
       {/* top */}
       <View style={styles.top}>
