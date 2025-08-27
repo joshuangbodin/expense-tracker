@@ -44,6 +44,8 @@ const view = () => {
       setList(data);
     }
   };
+
+  const categoryInfo = ReturnCategoryLogo({ name: String(category), type: type })
   return (
     <ScreenWrapper style={styles.container}>
       <View style={styles.top}>
@@ -68,15 +70,15 @@ const view = () => {
       </View>
 
       <View style={styles.categoryContainer}>
-        <View style={styles.category}>
-          {ReturnCategoryLogo({ name: String(category), type: type }).logo()}
-          <CustomText color={lightTheme.gray3}>{category}</CustomText>
+        <View style={[styles.category , {backgroundColor:categoryInfo.color}]}>
+          {categoryInfo.logo(lightTheme.white)}
+          <CustomText color={lightTheme.white}>{category}</CustomText>
         </View>
         <CustomText color={lightTheme.gray3}>{dateCreated}</CustomText>
       </View>
 
       {description && (
-        <View>
+        <View style={{marginVertical: vh(2)}}>
           <CustomText size={vh(2)} color={lightTheme.gray3}>
             Description
           </CustomText>
@@ -84,7 +86,7 @@ const view = () => {
         </View>
       )}
 
-      <CustomButton text="Delete Transaction" onPress={DeleteTransaction} />
+      <CustomButton style={{backgroundColor:lightTheme.red}} text="Delete Transaction" onPress={DeleteTransaction} />
     </ScreenWrapper>
   );
 };
