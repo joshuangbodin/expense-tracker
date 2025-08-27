@@ -1,13 +1,22 @@
+import {
+  contextHiddenprops,
+  getHidden,
+  HiddenContext,
+  toggleHidden,
+} from "@/app_storage/App State/hidden";
+import {
+  TransactionContext,
+  TransactioncontextType,
+} from "@/app_storage/App State/TransactionsProvider";
+import { CalculateExpenseSummary } from "@/app_storage/transactions/ExpenseSummary";
 import { lightTheme } from "@/constants/Colors";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { FontAwesome6 } from "@expo/vector-icons";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 import AutoText from "./AutoText";
-import { TransactionContext, TransactioncontextType } from "@/app_storage/App State/TransactionsProvider";
-import { CalculateExpenseSummary } from "@/app_storage/transactions/ExpenseSummary";
 
 interface props {
   amount: number;
@@ -18,21 +27,50 @@ interface displayCardProps {
   isHidden: boolean;
 }
 const AmountDisplay = () => {
-  const { list } = useContext<TransactioncontextType | any>(
-    TransactionContext
+  const { list } = useContext<TransactioncontextType | any>(TransactionContext);
+  const { hidden, setHidden } = useContext<contextHiddenprops | any>(
+    HiddenContext
   );
-  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(() => {
+    const initializeHidden = async () => {
+      const data = await getHidden()
+      if(data) setHidden(data)
+    }
+
+    initializeHidden()
+  } , []);
+  
+  const HandleClick = async() => {
+    await toggleHidden()
+    setHidden(!hidden);
+  }
+
+
   return (
     <View>
       <View style={styles.container}>
-        <AutoText isHidden={isHidden} amount={CalculateExpenseSummary(list).total} />
-        <Pressable onPress={() => setIsHidden(!isHidden)}>
-          <FontAwesome6 size={vh(3.5)} name={isHidden ? "eye-slash" : "eye"} />
+        <AutoText
+          isHidden={hidden}
+          amount={CalculateExpenseSummary(list).total}
+        />
+        <Pressable
+          onPress={HandleClick}
+        >
+          <FontAwesome6 size={vh(3.5)} name={hidden ? "eye-slash" : "eye"} />
         </Pressable>
       </View>
       <View style={styles.incExp}>
-        <DisplayCard title="Income" amount={CalculateExpenseSummary(list).income} isHidden={isHidden} />
-        <DisplayCard title="Expense" amount={CalculateExpenseSummary(list).expense} isHidden={isHidden} />
+        <DisplayCard
+          title="Income"
+          amount={CalculateExpenseSummary(list).income}
+          isHidden={hidden}
+        />
+        <DisplayCard
+          title="Expense"
+          amount={CalculateExpenseSummary(list).expense}
+          isHidden={hidden}
+        />
       </View>
     </View>
   );

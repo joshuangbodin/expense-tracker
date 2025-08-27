@@ -4,6 +4,10 @@ import { Pressable, StyleSheet, TouchableOpacity, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 
 import {
+  contextHiddenprops,
+  HiddenContext,
+} from "@/app_storage/App State/hidden";
+import {
   TransactionContext,
   TransactioncontextType,
 } from "@/app_storage/App State/TransactionsProvider";
@@ -13,13 +17,13 @@ import { ReturnCategoryLogo } from "@/constants/data";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { transaction } from "@/types/app";
 import { FontAwesome } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
-import { router } from "expo-router";
 
 const THRESH_HOLD = -1 * vw(50);
 
@@ -34,9 +38,10 @@ const TransactionCard = ({
   const transX = useSharedValue(0);
   const deleteWidth = useSharedValue(0);
   const display = useSharedValue<"flex" | "none">("flex");
-  const { list, setList } = useContext<TransactioncontextType | any>(
+  const { setList } = useContext<TransactioncontextType | any>(
     TransactionContext
   );
+  const { hidden } = useContext<contextHiddenprops | any>(HiddenContext);
 
   const swipeGesture = Gesture.Pan()
     .onUpdate((event) => {
@@ -100,12 +105,14 @@ const TransactionCard = ({
   const { logo, color } = ReturnCategoryLogo({ name: category, type });
 
   return (
-    <TouchableOpacity onPress={()=> router.push({pathname: '/(routes)/view' , params:{ name,
-      amount,
-      category,
-      description,
-      dateCreated,
-      type,}})}>
+    <TouchableOpacity
+      onPress={() =>
+        router.push({
+          pathname: "/(routes)/view",
+          params: { name, amount, category, description, dateCreated, type },
+        })
+      }
+    >
       <GestureDetector gesture={swipeGesture}>
         <Animated.View style={[styles.container, animatedStyles]}>
           <View style={[styles.left, { backgroundColor: color }]}>
@@ -117,7 +124,7 @@ const TransactionCard = ({
                 {name}
               </CustomText>
               <CustomText style={{ fontWeight: "500" }} size={vh(2.2)}>
-                {formatCurrency(amount)}
+                {!hidden? formatCurrency(amount,true) : '******'}
               </CustomText>
             </View>
             <View style={styles.textup}>

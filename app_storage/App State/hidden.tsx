@@ -23,7 +23,7 @@ export const toggleHidden = async () => {
 
 export const HiddenContext = createContext<contextHiddenprops | null>(null);
 
-interface contextHiddenprops {
+export interface contextHiddenprops {
   hidden: boolean;
   setHidden: (val: boolean) => void;
 }

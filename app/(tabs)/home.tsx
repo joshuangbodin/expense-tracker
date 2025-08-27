@@ -1,10 +1,12 @@
 import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
+import HiddenProvider, { HiddenContext } from "@/app_storage/App State/hidden";
 import {
   TransactionContext,
   TransactioncontextType,
 } from "@/app_storage/App State/TransactionsProvider";
 import { retrieveTransactionList } from "@/app_storage/transactions/transaction";
 import { retrieveUserData } from "@/app_storage/user/user";
+import Avatar from "@/components/General/Avatar/Avatar";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
@@ -13,7 +15,7 @@ import TransactionCard from "@/components/home/TransactionCard";
 import ToastMessage, { props } from "@/components/Toast/ToastMessage";
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
-import { Feather, FontAwesome6, Ionicons } from "@expo/vector-icons";
+import { Feather, FontAwesome6 } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
@@ -21,14 +23,17 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
   const [toast, setToast] = useState<props>({ message: "" });
-  const { user , setUser } = useContext<contextType | any>(AuthContext);
+  const { user, setUser } = useContext<contextType | any>(AuthContext);
+ 
 
   const { list, setList } = useContext<TransactioncontextType | any>(
     TransactionContext
   );
 
   useEffect(() => {
-    if(!user){ reInitializeUser()}
+    if (!user) {
+      reInitializeUser();
+    }
     InitializeTransactionList();
   }, []);
 
@@ -41,102 +46,100 @@ const home = () => {
   };
 
   const reInitializeUser = async () => {
-      const { success, data } = await retrieveUserData();
-  
-      if (success) {
-        setUser(data);
-        
-      } else {
-        router.push("/(routes)/login");
-      }
-    };
-  
-    
+    const { success, data } = await retrieveUserData();
+
+    if (success) {
+      setUser(data);
+    } else {
+      router.push("/(routes)/login");
+    }
+  };
 
   return (
     <ScreenWrapper style={styles.container}>
-      
-      <ToastMessage {...toast} />
-      <View style={styles.top}>
-        <View>
-          <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
-            Hi , {user ? user.name : "User"}
-          </CustomText>
-          <CustomText color={lightTheme.gray3}>Welcome Back</CustomText>
+      <HiddenProvider>
+        <ToastMessage {...toast} />
+        <View style={styles.top}>
+          <View>
+            <CustomText style={{ fontWeight: "500" }} size={vh(3)}>
+              Hi , {user ? user.name : "User"}
+            </CustomText>
+            <CustomText color={lightTheme.gray3}>Welcome Back</CustomText>
+          </View>
+
+          <Pressable>
+            <Avatar size={vh(7)} identifier={user?.avatar} />
+          </Pressable>
         </View>
 
-        <Pressable>
-          <Ionicons size={vh(4)} name={"notifications-outline"} />
-        </Pressable>
-      </View>
-
-      {/* amount display */}
-      <View
-        style={{
-          marginTop: vh(2),
-          borderBottomWidth: vh(2.5),
-          paddingBottom: vh(4),
-          borderColor: lightTheme.gray1,
-        }}
-      >
-        <CustomText size={vh(2)} color={lightTheme.gray3}>
-          Wallet Balance
-        </CustomText>
-        <AmountDisplay />
-
-        {/* Add New Transaction */}
-
-        <CustomButton
-          text="New Transaction"
-          textStyle={{ fontWeight: "500" }}
-          textColor={lightTheme.primary}
-          logo={() => (
-            <Feather
-              size={vh(2.5)}
-              color={lightTheme.primary}
-              name="plus-circle"
-            />
-          )}
-          onPress={() => {
-            router.push("/(routes)/new");
+        {/* amount display */}
+        <View
+          style={{
+            marginTop: vh(2),
+            borderBottomWidth: vh(2.5),
+            paddingBottom: vh(4),
+            borderColor: lightTheme.gray1,
           }}
-          style={[
-            styles.transactionbuttons,
-            { backgroundColor: lightTheme.Secondary },
-          ]}
-        />
-      </View>
-      <View>
-        <GestureHandlerRootView>
-          <View style={styles.listHeader}>
-            <CustomText style={{ fontWeight: "500" }} size={vh(2.5)}>
-              Transaction List
-            </CustomText>
-            <Pressable style={styles.details}>
-              <CustomText
-                style={{ fontWeight: "500" }}
+        >
+          <CustomText size={vh(2)} color={lightTheme.gray3}>
+            Wallet Balance
+          </CustomText>
+          <AmountDisplay />
+
+          {/* Add New Transaction */}
+
+          <CustomButton
+            text="New Transaction"
+            textStyle={{ fontWeight: "500" }}
+            textColor={lightTheme.primary}
+            logo={() => (
+              <Feather
+                size={vh(2.5)}
                 color={lightTheme.primary}
-              >
-                See Details
-              </CustomText>
-              <FontAwesome6
-                color={lightTheme.primary}
-                size={vh(1.7)}
-                name="chevron-right"
+                name="plus-circle"
               />
-            </Pressable>
-          </View>
-          <FlatList
-            ListFooterComponent={<View style={{ height: vh(10) }} />}
-            data={list}
-            showsVerticalScrollIndicator={false}
-            renderItem={({ item, index }) => (
-              <TransactionCard key={index} {...item} />
             )}
-            style={styles.list}
+            onPress={() => {
+              router.push("/(routes)/new");
+            }}
+            style={[
+              styles.transactionbuttons,
+              { backgroundColor: lightTheme.Secondary },
+            ]}
           />
-        </GestureHandlerRootView>
-      </View>
+        </View>
+        <View>
+          <GestureHandlerRootView>
+            <View style={styles.listHeader}>
+              <CustomText style={{ fontWeight: "500" }} size={vh(2.5)}>
+                Transaction List
+              </CustomText>
+              <Pressable style={styles.details}>
+                <CustomText
+                  style={{ fontWeight: "500" }}
+                  color={lightTheme.primary}
+                >
+                  See Details
+                </CustomText>
+                <FontAwesome6
+                  color={lightTheme.primary}
+                  size={vh(1.7)}
+                  name="chevron-right"
+                />
+              </Pressable>
+            </View>
+            <FlatList
+              ListFooterComponent={<View style={{ height: vh(10) }} />}
+              data={list}
+              showsVerticalScrollIndicator={false}
+              renderItem={({ item, index }) => (
+                <TransactionCard key={index} {...item} />
+              )}
+              style={styles.list}
+            />
+          </GestureHandlerRootView>
+        </View>
+      </HiddenProvider>
     </ScreenWrapper>
   );
 };
