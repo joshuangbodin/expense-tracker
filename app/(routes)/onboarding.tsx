@@ -11,7 +11,7 @@ const Logo = require("@/assets/images/logo/logo.png");
 
 const onboarding = () => {
   return (
-    <ScreenWrapper>
+    <ScreenWrapper style={styles.container}>
       <Animated.Image entering={FadeIn} style={styles.image} source={Logo} />
 
       <Animated.View entering={FadeInDown} style={styles.content}>

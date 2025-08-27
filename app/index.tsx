@@ -1,3 +1,4 @@
+import { getTheme, useTheme } from "@/app_storage/App State/Theme";
 import { retrieveUserData } from "@/app_storage/user/user";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import { lightTheme } from "@/constants/Colors";
@@ -10,8 +11,12 @@ const Logo = require("@/assets/images/logo/logo.png");
 
 const index = () => {
   const [Loading, setLoading] = useState(false);
-
+  const { setTheme } = useTheme();
   useEffect(() => {
+    const initializeTheme = async () =>{
+      const data = await getTheme()
+      setTheme(data)
+    }
     const checkUser = async function () {
       setLoading(true);
       const { success } = await retrieveUserData();
@@ -23,7 +28,7 @@ const index = () => {
       }
       setLoading(false);
     };
-
+    initializeTheme()
     setTimeout(checkUser, 3000);
   }, []);
 

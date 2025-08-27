@@ -7,12 +7,13 @@ import {
   contextHiddenprops,
   HiddenContext,
 } from "@/app_storage/App State/hidden";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 import {
   TransactionContext,
   TransactioncontextType,
 } from "@/app_storage/App State/TransactionsProvider";
 import { deleteTransaction } from "@/app_storage/transactions/transaction";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { ReturnCategoryLogo } from "@/constants/data";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { transaction } from "@/types/app";
@@ -41,6 +42,7 @@ const TransactionCard = ({
   const { setList } = useContext<TransactioncontextType | any>(
     TransactionContext
   );
+  const { theme } = useTheme();
   const { hidden } = useContext<contextHiddenprops | any>(HiddenContext);
 
   const swipeGesture = Gesture.Pan()
@@ -86,10 +88,18 @@ const TransactionCard = ({
       transform: [{ translateX: transX.value }],
 
       display: display.value,
-      backgroundColor: interpolateColor(
-        transX.value,
-        [0, THRESH_HOLD],
-        [lightTheme.white, lightTheme.gray2]
+      backgroundColor: returnThemeStyles(
+        theme,
+        interpolateColor(
+          transX.value,
+          [0, THRESH_HOLD],
+          [lightTheme.white, lightTheme.gray2]
+        ),
+        interpolateColor(
+          transX.value,
+          [0, THRESH_HOLD],
+          [DarkTheme.Black, DarkTheme.gray3]
+        )
       ),
     };
   });
@@ -124,7 +134,7 @@ const TransactionCard = ({
                 {name}
               </CustomText>
               <CustomText style={{ fontWeight: "500" }} size={vh(2.2)}>
-                {!hidden? formatCurrency(amount,true) : '******'}
+                {!hidden ? formatCurrency(amount, true) : "******"}
               </CustomText>
             </View>
             <View style={styles.textup}>
@@ -154,6 +164,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: vw(2),
     gap: vw(3),
     position: "relative",
+    backgroundColor: 'black'
   },
   left: {
     width: vh(6),

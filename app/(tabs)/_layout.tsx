@@ -1,4 +1,5 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh } from "@/helpers/responsivesizes";
 import { AntDesign, FontAwesome5 } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
@@ -6,18 +7,31 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 
 const _layout = () => {
+  const { theme } = useTheme();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarInactiveTintColor: lightTheme.gray2,
-        tabBarActiveTintColor: lightTheme.primary,
+        tabBarActiveTintColor: returnThemeStyles(
+            theme,
+            lightTheme.primary,
+            DarkTheme.primary
+          ),
         tabBarStyle: {
           paddingTop: vh(1.5),
           borderWidth: 0,
           height: vh(10),
-          backgroundColor: lightTheme.white,
-          shadowColor: lightTheme.gray2,
+          backgroundColor: returnThemeStyles(
+            theme,
+            lightTheme.white,
+            DarkTheme.Black
+          ),
+          shadowColor: returnThemeStyles(
+            theme,
+            lightTheme.gray2,
+            DarkTheme.Black
+          ),
           shadowOffset: {
             width: 0,
             height: 2,

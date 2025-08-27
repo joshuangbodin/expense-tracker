@@ -1,5 +1,6 @@
 import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
 import HiddenProvider from "@/app_storage/App State/hidden";
+import { getTheme, useTheme } from "@/app_storage/App State/Theme";
 import {
   TransactionContext,
   TransactioncontextType,
@@ -23,16 +24,23 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
   const [toast] = useState<props>({ message: "" });
+  const { setTheme } = useTheme();
   const { user, setUser } = useContext<contextType | any>(AuthContext);
 
   const { list, setList } = useContext<TransactioncontextType | any>(
     TransactionContext
   );
 
+  const initializeTheme = async () => {
+    const data = await getTheme();
+    setTheme(data);
+  };
+
   useEffect(() => {
     if (!user) {
       reInitializeUser();
     }
+    initializeTheme();
     InitializeTransactionList();
   }, []);
 
