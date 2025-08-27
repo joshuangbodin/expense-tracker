@@ -4,6 +4,7 @@ import {
   TransactioncontextType,
 } from "@/app_storage/App State/TransactionsProvider";
 import { retrieveTransactionList } from "@/app_storage/transactions/transaction";
+import { retrieveUserData } from "@/app_storage/user/user";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
@@ -20,13 +21,14 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const home = () => {
   const [toast, setToast] = useState<props>({ message: "" });
-  const { user } = useContext<contextType | any>(AuthContext);
+  const { user , setUser } = useContext<contextType | any>(AuthContext);
 
   const { list, setList } = useContext<TransactioncontextType | any>(
     TransactionContext
   );
 
   useEffect(() => {
+    if(!user){ reInitializeUser()}
     InitializeTransactionList();
   }, []);
 
@@ -37,6 +39,19 @@ const home = () => {
       setList(data);
     }
   };
+
+  const reInitializeUser = async () => {
+      const { success, data } = await retrieveUserData();
+  
+      if (success) {
+        setUser(data);
+        
+      } else {
+        router.push("/(routes)/login");
+      }
+    };
+  
+    
 
   return (
     <ScreenWrapper style={styles.container}>

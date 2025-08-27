@@ -40,7 +40,7 @@ const login = () => {
         <GoBack />
       </View>
       <View style={styles.main}>
-        <Avatar />
+        <Avatar identifier={user.avatar}/>
 
         <CustomButton
           onPress={() => {

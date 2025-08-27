@@ -9,7 +9,7 @@ export const storeUserData = async (info: user) => {
     return { success: false, data: "Please fill out all the fields" };
   }
   info.dateCreated = new Date();
-  info.avatar = 0;
+  info.avatar = avatar ? avatar : 0;
   const userData = JSON.stringify(info);
 
   try {
@@ -83,6 +83,18 @@ export const updateUserName = async (name: string) => {
     const { success } = await storeUserData({ ...data, name });
 
     return { success: true, data: "Sucessful" };
+  } else {
+    return { success: true, data: "Encoutered an Error" };
+  }
+};
+
+export const updateUserNameAndAvatar = async (name: string, avatar: number) => {
+  const { data, success } = await retrieveAuthUserData();
+
+  if (success) {
+    const { success } = await storeUserData({ ...data, name, avatar });
+
+    return { success: true, data: { ...data, name, avatar } };
   } else {
     return { success: true, data: "Encoutered an Error" };
   }

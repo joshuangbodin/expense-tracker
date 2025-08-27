@@ -1,21 +1,22 @@
 import { lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
+import { user } from "@/types/app";
+import { router } from "expo-router";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import Avatar from "../General/Avatar/Avatar";
 import CustomButton from "../General/ui/CustomButton";
 import CustomText from "../General/ui/CustomText";
-import { user } from "@/types/app";
 
-interface props{
-  user : user | any
+interface props {
+  user: user | any;
 }
 
-const UserInfoCard = ({user}: props) => {
+const UserInfoCard = ({ user }: props) => {
   return (
     <View style={styles.container}>
       <View style={styles.info}>
-        <Avatar size={vh(8)} />
+        <Avatar identifier={user && user.avatar} size={vh(8)} />
         <View style={styles.text}>
           <CustomText style={{ fontWeight: "500" }} size={vh(2.8)}>
             {user ? user.name : "User"}
@@ -30,6 +31,7 @@ const UserInfoCard = ({user}: props) => {
         <CustomButton
           textColor={lightTheme.Black}
           text="Edit"
+          onPress={() => router.push("/(routes)/edit_profile")}
           style={[styles.buttons, { backgroundColor: lightTheme.gray2 }]}
         />
         <CustomButton text="Clear Info" style={styles.buttons} />
