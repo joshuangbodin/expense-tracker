@@ -4,13 +4,13 @@ import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomText from "@/components/General/ui/CustomText";
 import UserInfoCard from "@/components/profile/UserInfoCard";
 import { lightTheme } from "@/constants/Colors";
-import { vh } from "@/helpers/responsivesizes";
+import { vh, vw } from "@/helpers/responsivesizes";
 import React, { useContext } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Switch, View } from "react-native";
 
 const profile = () => {
   const { user } = useContext<contextType | any>(AuthContext);
-  const { setTheme } = useTheme();
+  const { setTheme, theme } = useTheme();
 
   const ToggleTheme = async () => {
     await toggleTheme();
@@ -38,8 +38,9 @@ const profile = () => {
         App Options
       </CustomText>
       <ScrollView>
-        <Pressable onPress={ToggleTheme}>
-          <CustomText>Toggle Theme</CustomText>
+        <Pressable style={styles.list} onPress={ToggleTheme}>
+          <CustomText size={vh(2)}>Dark Mode</CustomText>
+          <Switch style={{height: vh(3) , width: vw(2)}} value={theme == "Dark"} />
         </Pressable>
       </ScrollView>
     </ScreenWrapper>
@@ -50,4 +51,10 @@ export default profile;
 
 const styles = StyleSheet.create({
   top: { marginVertical: vh(1) },
+  list: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: vh(4),
+  },
 });
