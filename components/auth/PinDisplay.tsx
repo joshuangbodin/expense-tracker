@@ -1,4 +1,5 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -33,6 +34,7 @@ export default PinDisplay;
 
 const PinDigit = ({ digitValue, active }: PinDigitProps) => {
   const [visible, setVisible] = useState(true);
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (digitValue) {
@@ -44,12 +46,22 @@ const PinDigit = ({ digitValue, active }: PinDigitProps) => {
     <View
       style={[
         styles.pinDigit,
-        active && { borderColor: lightTheme.primary },
+        active && {
+          borderColor: returnThemeStyles(
+            theme,
+            lightTheme.primary,
+            DarkTheme.primary
+          ),
+        },
         // !visible && digitValue && { backgroundColor: lightTheme.primary },
       ]}
     >
       <CustomText
-        color={lightTheme.primary}
+        color={returnThemeStyles(
+            theme,
+            lightTheme.primary,
+            DarkTheme.primary
+          )}
         size={!visible && digitValue ? vh(5) : vh(3)}
       >
         {!visible && digitValue ? "*" : digitValue}

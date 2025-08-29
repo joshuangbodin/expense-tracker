@@ -1,4 +1,5 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
@@ -12,27 +13,28 @@ interface props {
 }
 
 const PinDial = ({ HandleDeleteClick, HandleNumberClick }: props) => {
+  const { theme } = useTheme();
   return (
     <View style={styles.buttonContainer}>
       {keypad_numbers.map((item, index) => (
         <TouchableOpacity
           onPress={() => HandleNumberClick(item)}
           style={[
-            styles.button,
+            returnThemeStyles(theme, styles.button, styles.buttonDark),
             item == "0" && { width: vw(60), borderBottomLeftRadius: vw(5) },
           ]}
           key={index}
         >
-          <CustomText color={lightTheme.gray3} size={vh(3)}>
+          <CustomText color={returnThemeStyles(theme, lightTheme.gray3, DarkTheme.white)} size={vh(3)}>
             {item}
           </CustomText>
         </TouchableOpacity>
       ))}
       <TouchableOpacity
         onPress={HandleDeleteClick}
-        style={[styles.button, { borderBottomRightRadius: vw(5) }]}
+        style={[returnThemeStyles(theme, styles.button, styles.buttonDark), { borderBottomRightRadius: vw(5) }]}
       >
-        <Feather color={lightTheme.gray3} size={vh(3)} name="delete" />
+        <Feather  color={returnThemeStyles(theme, lightTheme.gray3, DarkTheme.white)} size={vh(3)} name="delete" />
       </TouchableOpacity>
     </View>
   );
@@ -47,6 +49,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: lightTheme.gray1,
+  },
+  buttonDark: {
+    width: vw(30),
+    height: vh(10),
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: DarkTheme.gray3,
   },
   buttonContainer: {
     flexWrap: "wrap",

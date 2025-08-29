@@ -1,4 +1,5 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import React from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -18,7 +19,7 @@ interface props {
 
 const Toggle = ({ leftClick, rightClick }: props) => {
   const left = useSharedValue(0);
-
+  const theme = useTheme().theme;
   const BackgroundStyle = useAnimatedStyle(() => {
     return {
       left: withTiming(left.value),
@@ -38,7 +39,10 @@ const Toggle = ({ leftClick, rightClick }: props) => {
   return (
     <View style={styles.container}>
       <Animated.View
-        style={[styles.background, BackgroundStyle]}
+        style={[
+          returnThemeStyles(theme, styles.background, styles.backgroundDark),
+          BackgroundStyle,
+        ]}
       ></Animated.View>
 
       <Pressable onPress={HandleLeftClick} style={styles.pressable}>
@@ -68,6 +72,14 @@ const styles = StyleSheet.create({
     bottom: -vh(1),
     height: vh(0.5),
     backgroundColor: lightTheme.primary,
+    borderRadius: 1000,
+  },
+  backgroundDark: {
+    position: "absolute",
+    width: "50%",
+    bottom: -vh(1),
+    height: vh(0.5),
+    backgroundColor: DarkTheme.primary,
     borderRadius: 1000,
   },
   pressable: {

@@ -1,5 +1,6 @@
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 import { GetTransactionAnalytics } from "@/app_storage/transactions/ExpenseSummary";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { transaction } from "@/types/app";
@@ -45,14 +46,9 @@ const StatisticGrid = ({ data }: props) => {
           />
         </View>
         <View style={styles.gridColumn}>
-          <StatCard
-            value={formatCurrency(profit, true)}
-            
-            title="Profit/Loss"
-          />
+          <StatCard value={formatCurrency(profit, true)} title="Profit/Loss" />
           <StatCard
             value={formatCurrency(highestSum, true)}
-            
             title={`${highestCategory} Category Amount`}
           />
         </View>
@@ -60,9 +56,18 @@ const StatisticGrid = ({ data }: props) => {
     </View>
   );
 };
-const StatCard = ({ title, value, unit , height=vh(25) }: Statprops) => {
+const StatCard = ({ title, value, unit, height = vh(25) }: Statprops) => {
   return (
-    <View style={[styles.statCard , {height}]}>
+    <View
+      style={[
+        returnThemeStyles(
+          useTheme().theme,
+          styles.statCard,
+          styles.statCardDark
+        ),
+        { height },
+      ]}
+    >
       <CustomText color={lightTheme.gray3} size={vh(2)}>
         {title}
       </CustomText>
@@ -94,6 +99,15 @@ const styles = StyleSheet.create({
     width: "100%",
     minHeight: vh(20),
     backgroundColor: lightTheme.gray1,
+    paddingVertical: vh(3),
+    paddingHorizontal: vw(3),
+    borderRadius: vh(3),
+    justifyContent: "space-between",
+  },
+  statCardDark: {
+    width: "100%",
+    minHeight: vh(20),
+    backgroundColor: DarkTheme.gray3,
     paddingVertical: vh(3),
     paddingHorizontal: vw(3),
     borderRadius: vh(3),

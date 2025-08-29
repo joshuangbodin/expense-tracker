@@ -1,4 +1,5 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { category } from "@/types/app";
 import React from "react";
@@ -12,20 +13,25 @@ interface props {
 }
 
 const CategoryList = ({ data, active, setCategory }: props) => {
+  const theme = useTheme().theme;
   return (
     <View style={styles.list}>
       {data.map((category: category) => (
         <Pressable
           onPress={() => setCategory(category.name)}
           style={[
-            styles.listitems,
+            returnThemeStyles(theme, styles.listitems, styles.listitemsDark),
             active == category.name && {
-              backgroundColor: lightTheme.Secondary,
+              backgroundColor: returnThemeStyles(
+                theme,
+                lightTheme.Secondary,
+                DarkTheme.primary
+              ),
             },
           ]}
         >
           {category.logo()}
-          <CustomText  size={vh(2)}>{category.name}</CustomText>
+          <CustomText size={vh(2)}>{category.name}</CustomText>
         </Pressable>
       ))}
     </View>
@@ -47,7 +53,16 @@ const styles = StyleSheet.create({
     borderRadius: vw(3),
     flexDirection: "row",
     gap: vw(2),
-    justifyContent:"center",
-    alignItems:"center"
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  listitemsDark: {
+    padding: vh(1),
+    backgroundColor: DarkTheme.gray3,
+    borderRadius: vw(3),
+    flexDirection: "row",
+    gap: vw(2),
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

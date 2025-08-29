@@ -1,10 +1,11 @@
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh } from "@/helpers/responsivesizes";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 import PinDial from "./PinDial";
 import PinDisplay from "./PinDisplay";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 
 interface props {
   prompt: string;
@@ -12,6 +13,7 @@ interface props {
 }
 
 const PassPin = ({ prompt, HandleSubmit }: props) => {
+  const {theme} = useTheme()
   const [value, setValue] = useState("");
 
   useEffect(() => {
@@ -32,12 +34,13 @@ const PassPin = ({ prompt, HandleSubmit }: props) => {
       setValue(value.trim().slice(0, value.length - 1));
     }
   };
+
   return (
     <View style={styles.container}>
       <View>
         <CustomText
           style={styles.prompt}
-          color={lightTheme.primary}
+          color={returnThemeStyles( theme,lightTheme.primary , DarkTheme.primary)}
           size={vh(2.4)}
         >
           {prompt}

@@ -1,7 +1,8 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh } from "@/helpers/responsivesizes";
 import { Feather } from "@expo/vector-icons";
-import { ExternalPathString, RelativePathString, router } from "expo-router";
+import { RelativePathString, router } from "expo-router";
 import React from "react";
 import { Pressable, StyleSheet } from "react-native";
 
@@ -10,12 +11,13 @@ interface props {
 }
 
 const GoBack = ({ pathname }: props) => {
+  const { theme } = useTheme();
   return (
     <Pressable
       onPress={() => {
         pathname ? router.push(pathname) : router.back();
       }}
-      style={styles.backbutton}
+      style={returnThemeStyles(theme, styles.backbutton, styles.backbuttonDark)}
     >
       <Feather size={vh(4)} name="chevron-left" />
     </Pressable>
@@ -31,6 +33,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: lightTheme.gray1,
+    borderRadius: vh(1),
+  },
+  backbuttonDark: {
+    width: vh(5),
+    height: vh(5),
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: DarkTheme.gray3,
     borderRadius: vh(1),
   },
 });

@@ -1,4 +1,5 @@
-import { lightTheme } from "@/constants/Colors";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { user } from "@/types/app";
 import { router } from "expo-router";
@@ -12,9 +13,19 @@ interface props {
   user: user | any;
 }
 
+
+
 const UserInfoCard = ({ user }: props) => {
+
+  const theme = useTheme().theme
   return (
-    <View style={styles.container}>
+    <View
+      style={returnThemeStyles(
+        theme,
+        styles.container,
+        styles.containerDark
+      )}
+    >
       <View style={styles.info}>
         <Avatar identifier={user && user.avatar} size={vh(8)} />
         <View style={styles.text}>
@@ -29,10 +40,14 @@ const UserInfoCard = ({ user }: props) => {
 
       <View style={styles.buttonscontainer}>
         <CustomButton
-          textColor={lightTheme.Black}
+          textColor={returnThemeStyles(theme , lightTheme.Black , DarkTheme.white)}
           text="Edit"
           onPress={() => router.push("/(routes)/edit_profile")}
-          style={[styles.buttons, { backgroundColor: lightTheme.gray2 }]}
+          style={[styles.buttons, { backgroundColor: returnThemeStyles(
+        theme,
+        lightTheme.gray2,
+        DarkTheme.Black
+      ) }]}
         />
         <CustomButton text="Clear Info" style={styles.buttons} />
       </View>
@@ -45,6 +60,13 @@ export default UserInfoCard;
 const styles = StyleSheet.create({
   container: {
     backgroundColor: lightTheme.gray1,
+    padding: vw(4),
+    borderRadius: vw(4),
+    marginVertical: vh(2),
+  },
+
+  containerDark: {
+    backgroundColor: DarkTheme.black1,
     padding: vw(4),
     borderRadius: vw(4),
     marginVertical: vh(2),

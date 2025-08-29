@@ -1,3 +1,4 @@
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 import {
   TransactionContext,
   TransactioncontextType,
@@ -12,7 +13,7 @@ import ToastMessage, {
   props,
   setToastMessage,
 } from "@/components/Toast/ToastMessage";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { expenseCategories, incomeCategories } from "@/constants/data";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
@@ -79,6 +80,7 @@ const newEntry = () => {
       console.log(err);
     }
   };
+  const theme = useTheme().theme;
   return (
     <ScreenWrapper>
       <ToastMessage {...toast} />
@@ -98,21 +100,25 @@ const newEntry = () => {
         <TextInput
           value={name}
           onChangeText={(value) => setName(value)}
-          style={styles.input}
+          style={returnThemeStyles(theme, styles.input, styles.inputDark)}
           placeholderTextColor={lightTheme.gray3}
           placeholder="Transaction name"
         />
         <TextInput
           value={amount ? String(amount) : ""}
           onChangeText={(value) => setAmount(Number(value))}
-          style={styles.input}
+          style={returnThemeStyles(theme, styles.input, styles.inputDark)}
           placeholderTextColor={lightTheme.gray3}
           placeholder="₦Amount"
+          inputMode="numeric"
         />
         <TextInput
           value={description}
           onChangeText={(value) => setDescription(value)}
-          style={[styles.input, { height: vh(12) }]}
+          style={[
+            returnThemeStyles(theme, styles.input, styles.inputDark),
+            { height: vh(12), paddingVertical: vh(2) },
+          ]}
           multiline
           placeholderTextColor={lightTheme.gray3}
           placeholder="Description (optional)"
@@ -163,6 +169,19 @@ const styles = StyleSheet.create({
     backgroundColor: lightTheme.gray1,
     borderColor: lightTheme.gray2,
     borderWidth: 1,
+    borderRadius: vh(1.7),
+    marginVertical: vh(1),
+    paddingHorizontal: 20,
+    fontSize: vh(1.9),
+  },
+
+  inputDark: {
+    width: "100%",
+    height: vh(7),
+    backgroundColor: DarkTheme.gray3,
+    borderColor: lightTheme.gray3,
+    borderWidth: 1,
+    color: DarkTheme.white,
     borderRadius: vh(1.7),
     marginVertical: vh(1),
     paddingHorizontal: 20,

@@ -18,7 +18,7 @@ export const DarkTheme = {
   Secondary: "#D1C5EB",
   gray1: "#FAFAFA",
   gray2: "#d9d9d9",
-  gray3: "#757575",
+  gray3: "#302f2fff",
   Black: "#181818ff",
   black1: '#000000',
   red: "red",

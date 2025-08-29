@@ -9,7 +9,7 @@ import {
   TransactioncontextType,
 } from "@/app_storage/App State/TransactionsProvider";
 import { CalculateExpenseSummary } from "@/app_storage/transactions/ExpenseSummary";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { formatCurrency } from "@/helpers/pricecustomization";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { FontAwesome6 } from "@expo/vector-icons";
@@ -17,6 +17,7 @@ import React, { useContext, useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import CustomText from "../General/ui/CustomText";
 import AutoText from "./AutoText";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 
 interface props {
   amount: number;
@@ -31,6 +32,8 @@ const AmountDisplay = () => {
   const { hidden, setHidden } = useContext<contextHiddenprops | any>(
     HiddenContext
   );
+
+  const {theme} = useTheme()
 
   useEffect(() => {
     const initializeHidden = async () => {
@@ -57,7 +60,7 @@ const AmountDisplay = () => {
         <Pressable
           onPress={HandleClick}
         >
-          <FontAwesome6 size={vh(3.5)} name={hidden ? "eye-slash" : "eye"} />
+          <FontAwesome6 color={returnThemeStyles(theme , lightTheme.Black , DarkTheme.white)} size={vh(3.5)} name={hidden ? "eye-slash" : "eye"} />
         </Pressable>
       </View>
       <View style={styles.incExp}>

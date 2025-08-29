@@ -1,6 +1,6 @@
 import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
 import HiddenProvider from "@/app_storage/App State/hidden";
-import { getTheme, useTheme } from "@/app_storage/App State/Theme";
+import { getTheme, returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 import {
   TransactionContext,
   TransactioncontextType,
@@ -14,7 +14,7 @@ import CustomText from "@/components/General/ui/CustomText";
 import AmountDisplay from "@/components/home/AmountDisplay";
 import TransactionCard from "@/components/home/TransactionCard";
 import ToastMessage, { props } from "@/components/Toast/ToastMessage";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -85,7 +85,7 @@ const home = () => {
             marginTop: vh(2),
             borderBottomWidth: vh(2.5),
             paddingBottom: vh(4),
-            borderColor: lightTheme.gray1,
+            borderColor: returnThemeStyles(useTheme().theme ,lightTheme.gray1 , DarkTheme.gray3),
           }}
         >
           <CustomText size={vh(2)} color={lightTheme.gray3}>

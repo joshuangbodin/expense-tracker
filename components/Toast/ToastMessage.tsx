@@ -51,7 +51,7 @@ const ToastMessage = ({ message, status = false }: props) => {
           <FontAwesome size={vh(2)} color={lightTheme.white} name="warning" />
         </View>
         <CustomText
-          style={{ marginLeft: vw(3), fontWeight: "500" }}
+          style={{ marginLeft: vw(3) }}
           color={lightTheme.Black}
           size={vh(2.2)}
         >

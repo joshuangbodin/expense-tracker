@@ -1,9 +1,10 @@
 import { AuthContext } from "@/app_storage/App State/AuthProvider";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
 import React, { useContext, useState } from "react";
@@ -19,7 +20,7 @@ const AuthImage = require("@/assets/images/Auth pages/auth1.png");
 const signin = () => {
   const { user, setUser } = useContext<any>(AuthContext);
   const [name, setName] = useState("");
-  
+  const { theme } = useTheme();
 
   const HandleSave = () => {
     if (name) {
@@ -39,14 +40,22 @@ const signin = () => {
         <View style={styles.textview}>
           <CustomText
             style={{ fontWeight: "500" }}
-            color={lightTheme.primary}
+            color={returnThemeStyles(
+              theme,
+              lightTheme.primary,
+              DarkTheme.primary
+            )}
             size={vh(4)}
           >
             Please Tell
           </CustomText>
           <CustomText
             style={{ fontWeight: "500" }}
-            color={lightTheme.primary}
+            color={returnThemeStyles(
+              theme,
+              lightTheme.primary,
+              DarkTheme.primary
+            )}
             size={vh(4)}
           >
             Us Your Name
@@ -54,7 +63,7 @@ const signin = () => {
         </View>
 
         <TextInput
-          style={styles.input}
+          style={returnThemeStyles(theme, styles.input, styles.inputDark)}
           value={name}
           onChangeText={(value) => setName(value)}
           placeholderTextColor={lightTheme.gray3}
@@ -95,6 +104,19 @@ const styles = StyleSheet.create({
     marginVertical: vh(2),
     paddingHorizontal: 20,
     fontSize: vh(1.8),
+  },
+
+  inputDark: {
+    width: "100%",
+    height: vh(7),
+    backgroundColor: DarkTheme.gray3,
+    borderColor: lightTheme.gray3,
+    borderWidth: 1,
+    color: DarkTheme.white,
+    borderRadius: vh(1.7),
+    marginVertical: vh(1),
+    paddingHorizontal: 20,
+    fontSize: vh(1.9),
   },
 
   form: {

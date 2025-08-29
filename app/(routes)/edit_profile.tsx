@@ -1,4 +1,5 @@
 import { AuthContext, contextType } from "@/app_storage/App State/AuthProvider";
+import { returnThemeStyles, useTheme } from "@/app_storage/App State/Theme";
 import { retrieveUserData, updateUserNameAndAvatar } from "@/app_storage/user/user";
 import AvatarPicker from "@/components/edit_profile.tsx/AvatarPicker";
 import Avatar from "@/components/General/Avatar/Avatar";
@@ -6,7 +7,7 @@ import ScreenWrapper from "@/components/General/ScreenWrapper";
 import CustomButton from "@/components/General/ui/CustomButton";
 import CustomText from "@/components/General/ui/CustomText";
 import GoBack from "@/components/General/ui/GoBack";
-import { lightTheme } from "@/constants/Colors";
+import { DarkTheme, lightTheme } from "@/constants/Colors";
 import { vh, vw } from "@/helpers/responsivesizes";
 import { router } from "expo-router";
 import React, { useContext, useState } from "react";
@@ -28,7 +29,7 @@ const edit_profile = () => {
       router.push('/(tabs)/profile')
     }
   };
-
+const theme = useTheme().theme
   const reInitializeUser = async () => {
     const { success, data } = await retrieveUserData();
 
@@ -61,7 +62,7 @@ const edit_profile = () => {
         </View>
 
         <TextInput
-          style={styles.input}
+          style={returnThemeStyles( theme, styles.input , styles.inputDark)}
           value={name}
           onChangeText={(value: any) => setName(value)}
           placeholderTextColor={lightTheme.gray3}
@@ -97,6 +98,19 @@ const styles = StyleSheet.create({
     height: vh(8),
     backgroundColor: lightTheme.gray1,
     borderColor: lightTheme.gray2,
+    borderWidth: 1,
+    borderRadius: vh(2),
+    marginVertical: vh(2),
+    paddingHorizontal: 20,
+    fontSize: vh(1.8),
+  },
+
+  inputDark: {
+    width: "100%",
+    height: vh(8),
+    color: DarkTheme.white ,
+    backgroundColor: DarkTheme.gray3,
+    borderColor: DarkTheme.gray2,
     borderWidth: 1,
     borderRadius: vh(2),
     marginVertical: vh(2),

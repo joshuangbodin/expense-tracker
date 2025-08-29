@@ -26,7 +26,7 @@ import Animated, {
   useSharedValue,
 } from "react-native-reanimated";
 
-const THRESH_HOLD = -1 * vw(50);
+const THRESH_HOLD = -1 * vw(70);
 
 const TransactionCard = ({
   name,
@@ -49,7 +49,7 @@ const TransactionCard = ({
     .onUpdate((event) => {
       if (event.translationX < 0) {
         if (transX.value > THRESH_HOLD) transX.value = event.translationX;
-        if (event.translationX < -vh(10)) deleteWidth.value = -1 * transX.value;
+        if (event.translationX < -vh(12)) deleteWidth.value = -1 * transX.value;
       } else {
         transX.value = 0;
         deleteWidth.value = 0;
@@ -59,8 +59,8 @@ const TransactionCard = ({
     .onEnd(() => {
       if (transX.value > THRESH_HOLD) {
         if (transX.value !== 0) {
-          deleteWidth.value = vh(10);
-          transX.value = -vh(10);
+          deleteWidth.value = vh(12);
+          transX.value = -vh(12);
         }
       } else {
       }
@@ -108,7 +108,7 @@ const TransactionCard = ({
     return {
       width: deleteWidth.value,
       right: -deleteWidth.value,
-      display: display.value,
+      display: (display.value),
     };
   });
 
@@ -143,7 +143,7 @@ const TransactionCard = ({
             </View>
           </View>
           <Animated.View style={[styles.delete, deleteStyles]}>
-            <Pressable onPress={deleteHandler} style={styles.deleteButton}>
+            <Pressable onPress={deleteHandler} style={returnThemeStyles(theme , styles.deleteButton , styles.deleteButtonDark)}>
               <FontAwesome color={lightTheme.white} size={vh(3)} name="trash" />
             </Pressable>
           </Animated.View>
@@ -188,7 +188,6 @@ const styles = StyleSheet.create({
   },
 
   delete: {
-    backgroundColor: lightTheme.red,
     width: vh(10),
     height: "100%",
     justifyContent: "center",
@@ -202,6 +201,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: lightTheme.primary,
+    width: "100%",
+  },
+  deleteButtonDark: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: DarkTheme.primary,
     width: "100%",
   },
 });
